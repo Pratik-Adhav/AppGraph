@@ -1,0 +1,929 @@
+{
+  "header": {
+    "scanId": 1,
+    "startedAt": "2026-11-09T10:00:00.0000000Z",
+    "completedAt": "2026-11-09T10:00:05.0000000Z",
+    "solutionPath": "fixtures/SampleShop/SampleShop.sln",
+    "databaseName": "SampleShopDb",
+    "schemaVersion": 2,
+    "nodeCount": 231,
+    "edgeCount": 481
+  },
+  "totals": [
+    {
+      "name": "Tables",
+      "value": 6
+    },
+    {
+      "name": "Views",
+      "value": 2
+    },
+    {
+      "name": "Stored procedures",
+      "value": 9
+    },
+    {
+      "name": "Functions",
+      "value": 2
+    },
+    {
+      "name": "Columns",
+      "value": 43
+    },
+    {
+      "name": "Foreign keys",
+      "value": 4
+    },
+    {
+      "name": "EF entity mappings",
+      "value": 3
+    },
+    {
+      "name": "C# data accesses",
+      "value": 14
+    },
+    {
+      "name": "Modules not fully analyzable",
+      "value": 1
+    },
+    {
+      "name": "Objects not referenced by code",
+      "value": 8
+    }
+  ],
+  "tables": [
+    {
+      "id": "table:audit.OrderAudit",
+      "name": "audit.OrderAudit",
+      "primaryKey": [
+        "AuditId"
+      ],
+      "columns": [
+        {
+          "name": "AuditId",
+          "dataType": "bigint",
+          "nullable": false,
+          "notes": [
+            "PK",
+            "identity"
+          ]
+        },
+        {
+          "name": "OrderId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "Action",
+          "dataType": "nvarchar(20)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "ChangedAtUtc",
+          "dataType": "datetime2(3)",
+          "nullable": false,
+          "notes": [
+            "default (sysutcdatetime())"
+          ]
+        }
+      ],
+      "readBy": [
+        "CatalogRepository.GetAuditTrailAsync(int)"
+      ],
+      "writtenBy": [
+        "audit.usp_LogOrderAction (Insert)"
+      ]
+    },
+    {
+      "id": "table:dbo.Categories",
+      "name": "dbo.Categories",
+      "primaryKey": [
+        "CategoryId"
+      ],
+      "columns": [
+        {
+          "name": "CategoryId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "PK",
+            "identity"
+          ]
+        },
+        {
+          "name": "Name",
+          "dataType": "nvarchar(100)",
+          "nullable": false,
+          "notes": []
+        }
+      ],
+      "readBy": [
+        "CatalogRepository.GetCategoriesAsync()",
+        "dbo.vw_ProductCatalog"
+      ],
+      "writtenBy": [
+        "CatalogRepository.AddCategoryAsync(string) (Insert)"
+      ]
+    },
+    {
+      "id": "table:dbo.Customers",
+      "name": "dbo.Customers",
+      "primaryKey": [
+        "CustomerId"
+      ],
+      "columns": [
+        {
+          "name": "CustomerId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "PK",
+            "identity"
+          ]
+        },
+        {
+          "name": "Email",
+          "dataType": "nvarchar(256)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "FullName",
+          "dataType": "nvarchar(200)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "Phone",
+          "dataType": "varchar(30)",
+          "nullable": true,
+          "notes": []
+        },
+        {
+          "name": "CreatedAtUtc",
+          "dataType": "datetime2(7)",
+          "nullable": false,
+          "notes": [
+            "default (sysutcdatetime())"
+          ]
+        }
+      ],
+      "readBy": [
+        "dbo.usp_DeleteCustomer",
+        "dbo.usp_GetCustomerOrderStats",
+        "dbo.vw_OrderSummary"
+      ],
+      "writtenBy": [
+        "CatalogRepository.RenameCustomerAsync(int, string) (Update)",
+        "dbo.usp_DeleteCustomer (Delete)"
+      ]
+    },
+    {
+      "id": "table:dbo.OrderLines",
+      "name": "dbo.OrderLines",
+      "primaryKey": [
+        "OrderId",
+        "LineNumber"
+      ],
+      "columns": [
+        {
+          "name": "OrderId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "PK",
+            "FK -> dbo.Orders.OrderId"
+          ]
+        },
+        {
+          "name": "LineNumber",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "PK"
+          ]
+        },
+        {
+          "name": "ProductId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "FK -> dbo.Products.ProductId"
+          ]
+        },
+        {
+          "name": "Quantity",
+          "dataType": "int",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "UnitPrice",
+          "dataType": "decimal(18,2)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "LineTotal",
+          "dataType": "decimal(29,2)",
+          "nullable": true,
+          "notes": [
+            "computed ([Quantity]*[UnitPrice])"
+          ]
+        }
+      ],
+      "readBy": [
+        "dbo.fn_OrderTotal",
+        "dbo.usp_CancelOrder",
+        "dbo.usp_GetCustomerOrderStats",
+        "dbo.vw_OrderSummary"
+      ],
+      "writtenBy": [
+        "dbo.usp_CancelOrder (Delete)",
+        "dbo.usp_CreateOrder (Insert)"
+      ]
+    },
+    {
+      "id": "table:dbo.Orders",
+      "name": "dbo.Orders",
+      "primaryKey": [
+        "OrderId"
+      ],
+      "columns": [
+        {
+          "name": "OrderId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "PK",
+            "identity"
+          ]
+        },
+        {
+          "name": "CustomerId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "FK -> dbo.Customers.CustomerId"
+          ]
+        },
+        {
+          "name": "CreatedAtUtc",
+          "dataType": "datetime2(7)",
+          "nullable": false,
+          "notes": [
+            "default (sysutcdatetime())"
+          ]
+        },
+        {
+          "name": "Total",
+          "dataType": "decimal(18,2)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "Status",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "default ((0))"
+          ]
+        },
+        {
+          "name": "Notes",
+          "dataType": "nvarchar(max)",
+          "nullable": true,
+          "notes": []
+        }
+      ],
+      "readBy": [
+        "OrderAdminCommands.CountOrdersAsync(int)",
+        "OrderRepository.GetByIdAsync(int)",
+        "dbo.usp_CancelOrder",
+        "dbo.usp_DeleteCustomer",
+        "dbo.usp_GetCustomerOrderStats",
+        "dbo.vw_OrderSummary"
+      ],
+      "writtenBy": [
+        "dbo.usp_CancelOrder (Update)",
+        "dbo.usp_CreateOrder (Insert)"
+      ]
+    },
+    {
+      "id": "table:dbo.Products",
+      "name": "dbo.Products",
+      "primaryKey": [
+        "ProductId"
+      ],
+      "columns": [
+        {
+          "name": "ProductId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "PK",
+            "identity"
+          ]
+        },
+        {
+          "name": "CategoryId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "FK -> dbo.Categories.CategoryId"
+          ]
+        },
+        {
+          "name": "Name",
+          "dataType": "nvarchar(200)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "UnitPrice",
+          "dataType": "decimal(18,2)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "StockQuantity",
+          "dataType": "int",
+          "nullable": false,
+          "notes": [
+            "default ((0))"
+          ]
+        },
+        {
+          "name": "RowVersion",
+          "dataType": "rowversion",
+          "nullable": false,
+          "notes": []
+        }
+      ],
+      "readBy": [
+        "ProductRepository.AdjustStockAsync(int, int)",
+        "ProductRepository.GetAllAsync()",
+        "ProductRepository.GetByIdAsync(int)",
+        "dbo.fn_ProductsInCategory",
+        "dbo.usp_CreateOrder",
+        "dbo.usp_GetProductById",
+        "dbo.usp_UpdateProductPrice",
+        "dbo.usp_UpsertProduct",
+        "dbo.vw_ProductCatalog"
+      ],
+      "writtenBy": [
+        "ProductRepository.AdjustStockAsync(int, int) (Update)",
+        "dbo.usp_CreateOrder (Update)",
+        "dbo.usp_UpdateProductPrice (Update)",
+        "dbo.usp_UpsertProduct (Merge)"
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "view:dbo.vw_OrderSummary",
+      "name": "dbo.vw_OrderSummary",
+      "analyzability": "Full",
+      "columns": [
+        {
+          "name": "OrderId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "Email",
+          "dataType": "nvarchar(256)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "CreatedAtUtc",
+          "dataType": "datetime2(7)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "Status",
+          "dataType": "int",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "LineCount",
+          "dataType": "int",
+          "nullable": true,
+          "notes": []
+        },
+        {
+          "name": "Total",
+          "dataType": "decimal(18,2)",
+          "nullable": false,
+          "notes": []
+        }
+      ],
+      "reads": [
+        "dbo.Customers",
+        "dbo.OrderLines",
+        "dbo.Orders"
+      ],
+      "readBy": []
+    },
+    {
+      "id": "view:dbo.vw_ProductCatalog",
+      "name": "dbo.vw_ProductCatalog",
+      "analyzability": "Full",
+      "columns": [
+        {
+          "name": "ProductId",
+          "dataType": "int",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "ProductName",
+          "dataType": "nvarchar(200)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "CategoryName",
+          "dataType": "nvarchar(100)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "UnitPrice",
+          "dataType": "decimal(18,2)",
+          "nullable": false,
+          "notes": []
+        },
+        {
+          "name": "StockQuantity",
+          "dataType": "int",
+          "nullable": false,
+          "notes": []
+        }
+      ],
+      "reads": [
+        "dbo.Categories",
+        "dbo.Products"
+      ],
+      "readBy": []
+    }
+  ],
+  "procedures": [
+    {
+      "id": "proc:audit.usp_LogOrderAction",
+      "name": "audit.usp_LogOrderAction",
+      "analyzability": "Full",
+      "parameters": [
+        "@orderId int",
+        "@action nvarchar(20)"
+      ],
+      "reads": [],
+      "writes": [
+        "audit.OrderAudit (Insert)"
+      ],
+      "calls": [],
+      "executedBy": [
+        "dbo.usp_CancelOrder",
+        "dbo.usp_CreateOrder"
+      ]
+    },
+    {
+      "id": "proc:dbo.usp_CancelOrder",
+      "name": "dbo.usp_CancelOrder",
+      "analyzability": "Full",
+      "parameters": [
+        "@orderId int"
+      ],
+      "reads": [
+        "dbo.OrderLines",
+        "dbo.Orders"
+      ],
+      "writes": [
+        "dbo.OrderLines (Delete)",
+        "dbo.Orders (Update)"
+      ],
+      "calls": [
+        "audit.usp_LogOrderAction"
+      ],
+      "executedBy": [
+        "OrderAdminCommands.CancelAsync(int)"
+      ]
+    },
+    {
+      "id": "proc:dbo.usp_CreateOrder",
+      "name": "dbo.usp_CreateOrder",
+      "analyzability": "Full",
+      "parameters": [
+        "@customerId int",
+        "@productId int",
+        "@quantity int",
+        "@total decimal(18,2)"
+      ],
+      "reads": [
+        "dbo.Products"
+      ],
+      "writes": [
+        "dbo.OrderLines (Insert)",
+        "dbo.Orders (Insert)",
+        "dbo.Products (Update)"
+      ],
+      "calls": [
+        "audit.usp_LogOrderAction"
+      ],
+      "executedBy": [
+        "OrderRepository.CreateAsync(int, int, int, decimal)"
+      ]
+    },
+    {
+      "id": "proc:dbo.usp_DeleteCustomer",
+      "name": "dbo.usp_DeleteCustomer",
+      "analyzability": "Full",
+      "parameters": [
+        "@customerId int"
+      ],
+      "reads": [
+        "dbo.Customers",
+        "dbo.Orders"
+      ],
+      "writes": [
+        "dbo.Customers (Delete)"
+      ],
+      "calls": [],
+      "executedBy": [
+        "CatalogRepository.DeleteCustomerAsync(int)"
+      ]
+    },
+    {
+      "id": "proc:dbo.usp_GetCustomerOrderStats",
+      "name": "dbo.usp_GetCustomerOrderStats",
+      "analyzability": "Full",
+      "parameters": [
+        "@minOrders int"
+      ],
+      "reads": [
+        "dbo.Customers",
+        "dbo.OrderLines",
+        "dbo.Orders"
+      ],
+      "writes": [],
+      "calls": [],
+      "executedBy": []
+    },
+    {
+      "id": "proc:dbo.usp_GetProductById",
+      "name": "dbo.usp_GetProductById",
+      "analyzability": "Full",
+      "parameters": [
+        "@productId int"
+      ],
+      "reads": [
+        "dbo.Products"
+      ],
+      "writes": [],
+      "calls": [],
+      "executedBy": []
+    },
+    {
+      "id": "proc:dbo.usp_SearchProducts",
+      "name": "dbo.usp_SearchProducts",
+      "analyzability": "Partial",
+      "parameters": [
+        "@sortColumn sysname",
+        "@descending bit",
+        "@nameFilter nvarchar(100)"
+      ],
+      "reads": [],
+      "writes": [],
+      "calls": [],
+      "executedBy": [
+        "ProductRepository.SearchAsync(string, bool)"
+      ]
+    },
+    {
+      "id": "proc:dbo.usp_UpdateProductPrice",
+      "name": "dbo.usp_UpdateProductPrice",
+      "analyzability": "Full",
+      "parameters": [
+        "@productId int",
+        "@newPrice decimal(18,2)"
+      ],
+      "reads": [
+        "dbo.Products"
+      ],
+      "writes": [
+        "dbo.Products (Update)"
+      ],
+      "calls": [],
+      "executedBy": []
+    },
+    {
+      "id": "proc:dbo.usp_UpsertProduct",
+      "name": "dbo.usp_UpsertProduct",
+      "analyzability": "Full",
+      "parameters": [
+        "@productId int",
+        "@categoryId int",
+        "@name nvarchar(200)",
+        "@unitPrice decimal(18,2)",
+        "@stock int",
+        "@resultId int OUTPUT"
+      ],
+      "reads": [
+        "dbo.Products"
+      ],
+      "writes": [
+        "dbo.Products (Merge)"
+      ],
+      "calls": [],
+      "executedBy": []
+    }
+  ],
+  "functions": [
+    {
+      "id": "function:dbo.fn_OrderTotal",
+      "name": "dbo.fn_OrderTotal",
+      "analyzability": "Full",
+      "parameters": [
+        "@orderId int"
+      ],
+      "reads": [
+        "dbo.OrderLines"
+      ],
+      "writes": [],
+      "calls": [],
+      "executedBy": []
+    },
+    {
+      "id": "function:dbo.fn_ProductsInCategory",
+      "name": "dbo.fn_ProductsInCategory",
+      "analyzability": "Full",
+      "parameters": [
+        "@categoryId int"
+      ],
+      "reads": [
+        "dbo.Products"
+      ],
+      "writes": [],
+      "calls": [],
+      "executedBy": []
+    }
+  ],
+  "foreignKeys": [
+    {
+      "name": "dbo.FK_OrderLines_Orders",
+      "fromTable": "dbo.OrderLines",
+      "toTable": "dbo.Orders",
+      "columns": [
+        "OrderId -> OrderId"
+      ],
+      "onDelete": "CASCADE",
+      "onUpdate": "NO_ACTION",
+      "notes": []
+    },
+    {
+      "name": "dbo.FK_OrderLines_Products",
+      "fromTable": "dbo.OrderLines",
+      "toTable": "dbo.Products",
+      "columns": [
+        "ProductId -> ProductId"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION",
+      "notes": []
+    },
+    {
+      "name": "dbo.FK_Orders_Customers",
+      "fromTable": "dbo.Orders",
+      "toTable": "dbo.Customers",
+      "columns": [
+        "CustomerId -> CustomerId"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION",
+      "notes": []
+    },
+    {
+      "name": "dbo.FK_Products_Categories",
+      "fromTable": "dbo.Products",
+      "toTable": "dbo.Categories",
+      "columns": [
+        "CategoryId -> CategoryId"
+      ],
+      "onDelete": "NO_ACTION",
+      "onUpdate": "NO_ACTION",
+      "notes": []
+    }
+  ],
+  "entityMappings": [
+    {
+      "entity": "OrderAuditEntry",
+      "table": "audit.OrderAudit",
+      "rule": "FluentToTable",
+      "confidence": "high"
+    },
+    {
+      "entity": "Category",
+      "table": "dbo.Categories",
+      "rule": "DbSetPropertyName",
+      "confidence": "medium"
+    },
+    {
+      "entity": "Customer",
+      "table": "dbo.Customers",
+      "rule": "TableAttribute",
+      "confidence": "high"
+    }
+  ],
+  "codeAccess": [
+    {
+      "member": "CatalogRepository.AddCategoryAsync(string)",
+      "object": "dbo.Categories",
+      "access": "WRITES Insert",
+      "technology": "EfCore",
+      "via": "EfEntity",
+      "confidence": "medium"
+    },
+    {
+      "member": "CatalogRepository.DeleteCustomerAsync(int)",
+      "object": "dbo.usp_DeleteCustomer",
+      "access": "EXECUTES",
+      "technology": "EfCore",
+      "via": "InlineSql",
+      "confidence": "high"
+    },
+    {
+      "member": "CatalogRepository.GetAuditTrailAsync(int)",
+      "object": "audit.OrderAudit",
+      "access": "READS",
+      "technology": "EfCore",
+      "via": "InlineSql",
+      "confidence": "high"
+    },
+    {
+      "member": "CatalogRepository.GetCategoriesAsync()",
+      "object": "dbo.Categories",
+      "access": "READS",
+      "technology": "EfCore",
+      "via": "EfEntity",
+      "confidence": "medium"
+    },
+    {
+      "member": "CatalogRepository.RenameCustomerAsync(int, string)",
+      "object": "dbo.Customers",
+      "access": "WRITES Update",
+      "technology": "EfCore",
+      "via": "EfEntity",
+      "confidence": "high"
+    },
+    {
+      "member": "OrderAdminCommands.CancelAsync(int)",
+      "object": "dbo.usp_CancelOrder",
+      "access": "EXECUTES",
+      "technology": "AdoNet",
+      "via": "StoredProcedureCommand",
+      "confidence": "high"
+    },
+    {
+      "member": "OrderAdminCommands.CountOrdersAsync(int)",
+      "object": "dbo.Orders",
+      "access": "READS",
+      "technology": "AdoNet",
+      "via": "InlineSql",
+      "confidence": "high"
+    },
+    {
+      "member": "OrderRepository.CreateAsync(int, int, int, decimal)",
+      "object": "dbo.usp_CreateOrder",
+      "access": "EXECUTES",
+      "technology": "Dapper",
+      "via": "StoredProcedureCommand",
+      "confidence": "high"
+    },
+    {
+      "member": "OrderRepository.GetByIdAsync(int)",
+      "object": "dbo.Orders",
+      "access": "READS",
+      "technology": "Dapper",
+      "via": "InlineSql",
+      "confidence": "high"
+    },
+    {
+      "member": "ProductRepository.AdjustStockAsync(int, int)",
+      "object": "dbo.Products",
+      "access": "READS",
+      "technology": "Dapper",
+      "via": "InlineSql",
+      "confidence": "high"
+    },
+    {
+      "member": "ProductRepository.AdjustStockAsync(int, int)",
+      "object": "dbo.Products",
+      "access": "WRITES Update",
+      "technology": "Dapper",
+      "via": "InlineSql",
+      "confidence": "high"
+    },
+    {
+      "member": "ProductRepository.GetAllAsync()",
+      "object": "dbo.Products",
+      "access": "READS",
+      "technology": "Dapper",
+      "via": "InlineSql",
+      "confidence": "high"
+    },
+    {
+      "member": "ProductRepository.GetByIdAsync(int)",
+      "object": "dbo.Products",
+      "access": "READS",
+      "technology": "Dapper",
+      "via": "InlineSql",
+      "confidence": "high"
+    },
+    {
+      "member": "ProductRepository.SearchAsync(string, bool)",
+      "object": "dbo.usp_SearchProducts",
+      "access": "EXECUTES",
+      "technology": "Dapper",
+      "via": "StoredProcedureCommand",
+      "confidence": "high"
+    }
+  ],
+  "unreferencedByCode": [
+    "dbo.fn_OrderTotal (Function)",
+    "dbo.fn_ProductsInCategory (Function)",
+    "dbo.usp_GetCustomerOrderStats (StoredProcedure)",
+    "dbo.usp_GetProductById (StoredProcedure)",
+    "dbo.usp_UpdateProductPrice (StoredProcedure)",
+    "dbo.usp_UpsertProduct (StoredProcedure)",
+    "dbo.vw_OrderSummary (View)",
+    "dbo.vw_ProductCatalog (View)"
+  ],
+  "coverage": {
+    "layers": [
+      "Database",
+      "SqlModules",
+      "Links"
+    ],
+    "gaps": [
+      {
+        "area": "Dynamic SQL",
+        "subject": "dbo.usp_SearchProducts",
+        "reason": "analyzability Partial: 'dbo.usp_SearchProducts' line 12: sp_executesql runs dynamic SQL; its reads, writes and calls are not analyzed."
+      },
+      {
+        "area": "SQL built at run time",
+        "subject": "src/SampleShop.Data/Ado/OrderAdminCommands.cs:39",
+        "reason": "CommandText of 'command' is built at run time ('\"DELETE FROM dbo.Orders_\" + tableSuffix + \" WHERE Status = 3\"'); no link recorded. (in 'src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ado.OrderAdminCommands.PurgeAsync(System.String)')"
+      },
+      {
+        "area": "SQL built at run time",
+        "subject": "src/SampleShop.Data/Ef/CatalogRepository.cs:35",
+        "reason": "EF Core FromSqlRaw SQL is built at run time ('\"SELECT * FROM dbo.Customers ORDER BY \" + orderBy'); no link recorded. (in 'src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.SearchCustomersAsync(System.String)')"
+      },
+      {
+        "area": "Inferred by convention",
+        "subject": "1 MAPS_TO edge(s) at medium confidence",
+        "reason": "EF Core mappings and entity accesses follow EF conventions (DbSet names, entity types), not SQL text; columns touched are not known"
+      },
+      {
+        "area": "Inferred by convention",
+        "subject": "1 READS edge(s) at medium confidence",
+        "reason": "EF Core mappings and entity accesses follow EF conventions (DbSet names, entity types), not SQL text; columns touched are not known"
+      },
+      {
+        "area": "Inferred by convention",
+        "subject": "1 WRITES edge(s) at medium confidence",
+        "reason": "EF Core mappings and entity accesses follow EF conventions (DbSet names, entity types), not SQL text; columns touched are not known"
+      }
+    ],
+    "diagnostics": [
+      {
+        "layer": "SqlModules",
+        "severity": "Warning",
+        "code": "SQL002",
+        "message": "'dbo.usp_SearchProducts' line 12: sp_executesql runs dynamic SQL; its reads, writes and calls are not analyzed.",
+        "location": "dbo.usp_SearchProducts:12"
+      },
+      {
+        "layer": "Links",
+        "severity": "Warning",
+        "code": "LINK001",
+        "message": "CommandText of 'command' is built at run time ('\"DELETE FROM dbo.Orders_\" + tableSuffix + \" WHERE Status = 3\"'); no link recorded. (in 'src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ado.OrderAdminCommands.PurgeAsync(System.String)')",
+        "location": "src/SampleShop.Data/Ado/OrderAdminCommands.cs:39"
+      },
+      {
+        "layer": "Links",
+        "severity": "Warning",
+        "code": "LINK001",
+        "message": "EF Core FromSqlRaw SQL is built at run time ('\"SELECT * FROM dbo.Customers ORDER BY \" + orderBy'); no link recorded. (in 'src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.SearchCustomersAsync(System.String)')",
+        "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:35"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+<h2>Products</h2>
+@for (item of items; track item.productId) {
+  <app-product-card [product]="item" (selected)="open($event)" />
+  <small>{{ item.unitPrice | price }}</small>
+} @empty {
+  <p>No products.</p>
+}

@@ -1,0 +1,506 @@
+{
+  "header": {
+    "scanId": 1,
+    "startedAt": "2026-11-09T10:00:00.0000000Z",
+    "completedAt": "2026-11-09T10:00:05.0000000Z",
+    "solutionPath": "fixtures/SampleShop/SampleShop.sln",
+    "databaseName": null,
+    "schemaVersion": 2,
+    "nodeCount": 258,
+    "edgeCount": 436
+  },
+  "frontendPath": "fixtures/SampleShop/ui",
+  "configuration": "development",
+  "apps": [
+    {
+      "id": "fe-app:ui|sampleshop-ui",
+      "name": "sampleshop-ui",
+      "builder": "@angular/build:application",
+      "angular": "21.0.0",
+      "defaultConfiguration": "production",
+      "configurations": [
+        "development (1 file replacement(s))",
+        "production"
+      ]
+    }
+  ],
+  "screens": [
+    {
+      "id": "fe-route:ui|/",
+      "route": "/",
+      "shows": "redirect -> /products",
+      "guards": [],
+      "endpoints": [
+        "GET /api/Products (high)"
+      ],
+      "tables": []
+    },
+    {
+      "id": "fe-route:ui|/**",
+      "route": "/**",
+      "shows": "NotFound",
+      "guards": [],
+      "endpoints": [],
+      "tables": []
+    },
+    {
+      "id": "fe-route:ui|/admin",
+      "route": "/admin",
+      "shows": "lazy children ADMIN_ROUTES",
+      "guards": [
+        "canActivate adminGuard"
+      ],
+      "endpoints": [],
+      "tables": []
+    },
+    {
+      "id": "fe-route:ui|/admin#2",
+      "route": "/admin#2",
+      "shows": "AdminDashboard",
+      "guards": [],
+      "endpoints": [],
+      "tables": []
+    },
+    {
+      "id": "fe-route:ui|/admin/orders",
+      "route": "/admin/orders",
+      "shows": "AdminOrders",
+      "guards": [],
+      "endpoints": [],
+      "tables": []
+    },
+    {
+      "id": "fe-route:ui|/admin/stock",
+      "route": "/admin/stock",
+      "shows": "redirect -> /admin/orders",
+      "guards": [],
+      "endpoints": [],
+      "tables": []
+    },
+    {
+      "id": "fe-route:ui|/orders/new/:productId",
+      "route": "/orders/new/:productId",
+      "shows": "lazy PlaceOrder",
+      "guards": [],
+      "endpoints": [
+        "POST /api/orders (high)"
+      ],
+      "tables": []
+    },
+    {
+      "id": "fe-route:ui|/products",
+      "route": "/products",
+      "shows": "ProductList",
+      "guards": [],
+      "endpoints": [
+        "GET /api/Products (high)"
+      ],
+      "tables": []
+    },
+    {
+      "id": "fe-route:ui|/products/:id",
+      "route": "/products/:id",
+      "shows": "ProductDetail",
+      "guards": [],
+      "endpoints": [
+        "GET /api/Products/{id:int} (high)"
+      ],
+      "tables": []
+    }
+  ],
+  "components": [
+    {
+      "id": "fe:ui|src/app/admin/admin-dashboard.ts#AdminDashboard",
+      "name": "AdminDashboard",
+      "kind": "Component",
+      "selector": "app-admin-dashboard",
+      "template": "inline (line 7)",
+      "renders": [
+        "RouterLink (@angular/router)",
+        "RouterOutlet (@angular/router)"
+      ],
+      "injects": [
+        "Router (@angular/router)"
+      ],
+      "shownBy": [
+        "route /admin#2"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/admin/admin-orders.ts#AdminOrders",
+      "name": "AdminOrders",
+      "kind": "Component",
+      "selector": "app-admin-orders",
+      "template": "inline (line 5)",
+      "renders": [],
+      "injects": [],
+      "shownBy": [
+        "route /admin/orders"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/app.ts#App",
+      "name": "App",
+      "kind": "Component",
+      "selector": "app-root",
+      "template": "src/app/app.html",
+      "renders": [
+        "RouterLink (@angular/router)",
+        "RouterOutlet (@angular/router)"
+      ],
+      "injects": [],
+      "shownBy": [
+        "bootstrap (sampleshop-ui)"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/shared/highlight.directive.ts#HighlightDirective",
+      "name": "HighlightDirective",
+      "kind": "Directive",
+      "selector": "[appHighlight]",
+      "template": null,
+      "renders": [],
+      "injects": [
+        "ElementRef (@angular/core)"
+      ],
+      "shownBy": [
+        "ProductCard"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/legacy/legacy-banner.ts#LegacyBanner",
+      "name": "LegacyBanner",
+      "kind": "Component",
+      "selector": "app-legacy-banner",
+      "template": "inline (line 8)",
+      "renders": [
+        "NgIf (@angular/common)",
+        "UpperCasePipe (@angular/common)"
+      ],
+      "injects": [],
+      "shownBy": []
+    },
+    {
+      "id": "fe:ui|src/app/not-found.ts#NotFound",
+      "name": "NotFound",
+      "kind": "Component",
+      "selector": "app-not-found",
+      "template": "inline (line 5)",
+      "renders": [],
+      "injects": [],
+      "shownBy": [
+        "route /**"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/orders/place-order.ts#PlaceOrder",
+      "name": "PlaceOrder",
+      "kind": "Component",
+      "selector": "app-place-order",
+      "template": "src/app/orders/place-order.html",
+      "renders": [
+        "QuantityPicker"
+      ],
+      "injects": [
+        "OrderService",
+        "Router (@angular/router)"
+      ],
+      "shownBy": [
+        "route /orders/new/:productId"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/shared/price.pipe.ts#PricePipe",
+      "name": "PricePipe",
+      "kind": "Pipe",
+      "selector": "price",
+      "template": null,
+      "renders": [],
+      "injects": [
+        "LOCALE_ID (@angular/core)"
+      ],
+      "shownBy": []
+    },
+    {
+      "id": "fe:ui|src/app/products/product-card.ts#ProductCard",
+      "name": "ProductCard",
+      "kind": "Component",
+      "selector": "app-product-card",
+      "template": "inline (line 11)",
+      "renders": [
+        "HighlightDirective",
+        "CurrencyPipe (@angular/common)"
+      ],
+      "injects": [],
+      "shownBy": [
+        "ProductList"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/products/product-detail.ts#ProductDetail",
+      "name": "ProductDetail",
+      "kind": "Component",
+      "selector": "app-product-detail",
+      "template": "src/app/products/product-detail.html",
+      "renders": [
+        "RouterLink (@angular/router)",
+        "CurrencyPipe (@angular/common)"
+      ],
+      "injects": [
+        "ProductService"
+      ],
+      "shownBy": [
+        "route /products/:id"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/products/product-list.ts#ProductList",
+      "name": "ProductList",
+      "kind": "Component",
+      "selector": "app-product-list",
+      "template": "src/app/products/product-list.html",
+      "renders": [
+        "ProductCard",
+        "PricePipe (pipe)"
+      ],
+      "injects": [
+        "ProductService",
+        "Router (@angular/router)"
+      ],
+      "shownBy": [
+        "route /products"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/shared/quantity-picker.ts#QuantityPicker",
+      "name": "QuantityPicker",
+      "kind": "Component",
+      "selector": "app-quantity-picker",
+      "template": "inline (line 6)",
+      "renders": [],
+      "injects": [],
+      "shownBy": [
+        "PlaceOrder"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/shared/recently-viewed.ts#RecentlyViewed",
+      "name": "RecentlyViewed",
+      "kind": "Component",
+      "selector": "app-recently-viewed",
+      "template": "inline (line 8)",
+      "renders": [
+        "RouterLink (@angular/router)"
+      ],
+      "injects": [],
+      "shownBy": []
+    }
+  ],
+  "services": [
+    {
+      "id": "fe:ui|src/app/services/auth.service.ts#AuthService",
+      "name": "AuthService",
+      "providedIn": "root",
+      "calls": [],
+      "injectedBy": [
+        "adminGuard"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/services/order.service.ts#OrderService",
+      "name": "OrderService",
+      "providedIn": "root",
+      "calls": [
+        "getOrder: GET https://localhost:5001/api/orders/{id:string} -> GET /api/orders/{id:int} (medium)",
+        "placeOrder: POST https://localhost:5001/api/orders -> POST /api/orders (high)"
+      ],
+      "injectedBy": [
+        "PlaceOrder"
+      ]
+    },
+    {
+      "id": "fe:ui|src/app/services/product.service.ts#ProductService",
+      "name": "ProductService",
+      "providedIn": "root",
+      "calls": [
+        "getCategories: GET https://localhost:5001/api/Categories -> Unmatched",
+        "getProduct: GET https://localhost:5001/api/Products/{id:number} -> GET /api/Products/{id:int} (high)",
+        "getProducts: GET https://localhost:5001/api/Products -> GET /api/Products (high)",
+        "getQuote: GET https://localhost:5001/api/pricing/quote?productId={productId:number}&quantity={quantity:number} -> GET /api/pricing/quote (high)"
+      ],
+      "injectedBy": [
+        "ProductDetail",
+        "ProductList"
+      ]
+    }
+  ],
+  "httpCalls": [
+    {
+      "caller": "OrderService.getOrder",
+      "method": "GET",
+      "url": "https://localhost:5001/api/orders/{id:string}",
+      "endpoint": "GET /api/orders/{id:int}",
+      "status": "Linked",
+      "confidence": "medium",
+      "reasons": [
+        "{id} (string) against {id:int} cannot be verified",
+        "a URL-rewriting interceptor exists (FE152); it may change this request's URL"
+      ],
+      "lines": [
+        18
+      ]
+    },
+    {
+      "caller": "OrderService.placeOrder",
+      "method": "POST",
+      "url": "https://localhost:5001/api/orders",
+      "endpoint": "POST /api/orders",
+      "status": "Linked",
+      "confidence": "high",
+      "reasons": [
+        "a URL-rewriting interceptor exists (FE152); it may change this request's URL"
+      ],
+      "lines": [
+        13
+      ]
+    },
+    {
+      "caller": "ProductService.getCategories",
+      "method": "GET",
+      "url": "https://localhost:5001/api/Categories",
+      "endpoint": null,
+      "status": "Unmatched",
+      "confidence": null,
+      "reasons": [
+        "no endpoint route matches the path"
+      ],
+      "lines": [
+        28
+      ]
+    },
+    {
+      "caller": "ProductService.getProduct",
+      "method": "GET",
+      "url": "https://localhost:5001/api/Products/{id:number}",
+      "endpoint": "GET /api/Products/{id:int}",
+      "status": "Linked",
+      "confidence": "high",
+      "reasons": [
+        "a URL-rewriting interceptor exists (FE152); it may change this request's URL"
+      ],
+      "lines": [
+        18
+      ]
+    },
+    {
+      "caller": "ProductService.getProducts",
+      "method": "GET",
+      "url": "https://localhost:5001/api/Products",
+      "endpoint": "GET /api/Products",
+      "status": "Linked",
+      "confidence": "high",
+      "reasons": [
+        "a URL-rewriting interceptor exists (FE152); it may change this request's URL"
+      ],
+      "lines": [
+        14
+      ]
+    },
+    {
+      "caller": "ProductService.getQuote",
+      "method": "GET",
+      "url": "https://localhost:5001/api/pricing/quote?productId={productId:number}&quantity={quantity:number}",
+      "endpoint": "GET /api/pricing/quote",
+      "status": "Linked",
+      "confidence": "high",
+      "reasons": [
+        "a URL-rewriting interceptor exists (FE152); it may change this request's URL"
+      ],
+      "lines": [
+        23
+      ]
+    },
+    {
+      "caller": "checkHealth (fetch)",
+      "method": "GET",
+      "url": "https://localhost:5001/api/health",
+      "endpoint": null,
+      "status": "NotLinked",
+      "confidence": null,
+      "reasons": [
+        "fetch() calls are not linked"
+      ],
+      "lines": [
+        5
+      ]
+    }
+  ],
+  "unusedEndpoints": [
+    "ANY /Status/Index/{id?}",
+    "GET /Status/Version/{id?}",
+    "GET /api/health"
+  ],
+  "coverage": {
+    "layers": [
+      "Frontend",
+      "FrontendLinks"
+    ],
+    "gaps": [
+      {
+        "area": "HTTP call not linked",
+        "subject": "1 x NotLinked",
+        "reason": "fetch() calls are detected but not linked to endpoints"
+      },
+      {
+        "area": "HTTP call not linked",
+        "subject": "1 x Unmatched",
+        "reason": "the path matches no backend endpoint (a missing endpoint, or a URL the build configuration changes)"
+      },
+      {
+        "area": "HTTP link not fully verified",
+        "subject": "1 call(s) linked with medium confidence",
+        "reason": "see each call's reasons (e.g. a string value against an int route constraint)"
+      },
+      {
+        "area": "URL rewriting",
+        "subject": "apiVersionInterceptor",
+        "reason": "an interceptor rewrites request URLs (req.clone({ url })); requests may reach other endpoints than linked"
+      },
+      {
+        "area": "Navigation not resolved",
+        "subject": "1 navigation(s)",
+        "reason": "relative, dynamic or unmatched router.navigate / routerLink targets (kept in node metadata)"
+      }
+    ],
+    "diagnostics": [
+      {
+        "layer": "Frontend",
+        "severity": "Info",
+        "code": "FE134",
+        "message": "routerLink 'details' in the template of 'RecentlyViewed' is relative, and the component is rendered under no route; the route it reaches is not resolved.",
+        "location": "src/app/shared/recently-viewed.ts:8"
+      },
+      {
+        "layer": "Frontend",
+        "severity": "Info",
+        "code": "FE152",
+        "message": "'apiVersionInterceptor' rewrites request URLs (req.clone({ url })): requests may reach a different URL than the one in the calling code.",
+        "location": "src/app/shared/api-version.interceptor.ts:5"
+      },
+      {
+        "layer": "FrontendLinks",
+        "severity": "Warning",
+        "code": "FE151",
+        "message": "ProductService.getCategories: GET /api/Categories matches no backend endpoint.",
+        "location": "src/app/services/product.service.ts:28"
+      },
+      {
+        "layer": "FrontendLinks",
+        "severity": "Info",
+        "code": "FE153",
+        "message": "checkHealth: fetch(https://localhost:5001/api/health) is not linked to backend endpoints (only HttpClient calls are).",
+        "location": "src/app/services/health.ts:5"
+      }
+    ]
+  }
+}

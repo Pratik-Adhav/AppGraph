@@ -1,0 +1,960 @@
+{
+  "header": {
+    "scanId": 1,
+    "startedAt": "2026-11-09T10:00:00.0000000Z",
+    "completedAt": "2026-11-09T10:00:05.0000000Z",
+    "solutionPath": "fixtures/SampleShop/SampleShop.sln",
+    "databaseName": "SampleShopDb",
+    "schemaVersion": 2,
+    "nodeCount": 231,
+    "edgeCount": 481
+  },
+  "target": {
+    "id": "column:dbo.Products.StockQuantity",
+    "type": "Column",
+    "label": "dbo.Products.StockQuantity"
+  },
+  "maxDepth": 10,
+  "counts": [
+    {
+      "name": "Controller",
+      "value": 2
+    },
+    {
+      "name": "Service",
+      "value": 2
+    },
+    {
+      "name": "Repository",
+      "value": 2
+    },
+    {
+      "name": "StoredProcedure",
+      "value": 3
+    },
+    {
+      "name": "Table",
+      "value": 0
+    },
+    {
+      "name": "Endpoint",
+      "value": 3
+    },
+    {
+      "name": "Method",
+      "value": 10
+    },
+    {
+      "name": "View",
+      "value": 1
+    }
+  ],
+  "groups": [
+    {
+      "nodeType": "Endpoint",
+      "entries": [
+        {
+          "id": "endpoint:GET /api/Products",
+          "label": "GET /api/Products",
+          "depth": 4,
+          "flags": "ViaInterface",
+          "details": [
+            "exposed by an affected member"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetAllAsync() -IMPLEMENTS-> IProductRepository.GetAllAsync() <-CALLS- ProductService.GetProductsAsync() -IMPLEMENTS-> IProductService.GetProductsAsync() <-CALLS- ProductsController.GetAll() -EXPOSES-> GET /api/Products",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductsAsync",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductsAsync",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetAll",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetAll",
+              "edgeType": "EXPOSES",
+              "toId": "endpoint:GET /api/Products",
+              "direction": "Forward",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "endpoint:GET /api/Products/{id:int}",
+          "label": "GET /api/Products/{id:int}",
+          "depth": 4,
+          "flags": "ViaInterface",
+          "details": [
+            "exposed by an affected member"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetByIdAsync(int) -IMPLEMENTS-> IRepository<TEntity, TKey>.GetByIdAsync(TKey) <-CALLS- ProductService.GetProductAsync(int) -IMPLEMENTS-> IProductService.GetProductAsync(int) <-CALLS- ProductsController.GetById(int) -EXPOSES-> GET /api/Products/{id:int}",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductAsync(System.Int32)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductAsync(System.Int32)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetById(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetById(System.Int32)",
+              "edgeType": "EXPOSES",
+              "toId": "endpoint:GET /api/Products/{id:int}",
+              "direction": "Forward",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "endpoint:POST /api/orders",
+          "label": "POST /api/orders",
+          "depth": 4,
+          "flags": "ViaInterface",
+          "details": [
+            "exposed by an affected member"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetByIdAsync(int) -IMPLEMENTS-> IRepository<TEntity, TKey>.GetByIdAsync(TKey) <-CALLS- OrderService.PlaceOrderAsync(int, int, int) -IMPLEMENTS-> IOrderService.PlaceOrderAsync(int, int, int) <-CALLS- OrdersController.Place(PlaceOrderRequest) -EXPOSES-> POST /api/orders",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IOrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IOrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.OrdersController.Place(SampleShop.Api.Controllers.PlaceOrderRequest)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.OrdersController.Place(SampleShop.Api.Controllers.PlaceOrderRequest)",
+              "edgeType": "EXPOSES",
+              "toId": "endpoint:POST /api/orders",
+              "direction": "Forward",
+              "flag": "None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeType": "Controller",
+      "entries": [
+        {
+          "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.OrdersController",
+          "label": "OrdersController",
+          "depth": 3,
+          "flags": "ViaInterface, Container",
+          "details": [
+            "contains an affected member"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetByIdAsync(int) -IMPLEMENTS-> IRepository<TEntity, TKey>.GetByIdAsync(TKey) <-CALLS- OrderService.PlaceOrderAsync(int, int, int) -IMPLEMENTS-> IOrderService.PlaceOrderAsync(int, int, int) <-CALLS- OrdersController.Place(PlaceOrderRequest) <-CONTAINS- OrdersController",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IOrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IOrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.OrdersController.Place(SampleShop.Api.Controllers.PlaceOrderRequest)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.OrdersController.Place(SampleShop.Api.Controllers.PlaceOrderRequest)",
+              "edgeType": "CONTAINS",
+              "toId": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.OrdersController",
+              "direction": "Reverse",
+              "flag": "Container"
+            }
+          ]
+        },
+        {
+          "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.ProductsController",
+          "label": "ProductsController",
+          "depth": 3,
+          "flags": "ViaInterface, Container",
+          "details": [
+            "contains an affected member"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetAllAsync() -IMPLEMENTS-> IProductRepository.GetAllAsync() <-CALLS- ProductService.GetProductsAsync() -IMPLEMENTS-> IProductService.GetProductsAsync() <-CALLS- ProductsController.GetAll() <-CONTAINS- ProductsController",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductsAsync",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductsAsync",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetAll",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetAll",
+              "edgeType": "CONTAINS",
+              "toId": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.ProductsController",
+              "direction": "Reverse",
+              "flag": "Container"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeType": "Service",
+      "entries": [
+        {
+          "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.OrderService",
+          "label": "OrderService",
+          "depth": 2,
+          "flags": "ViaInterface, Container",
+          "details": [
+            "contains an affected member"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetByIdAsync(int) -IMPLEMENTS-> IRepository<TEntity, TKey>.GetByIdAsync(TKey) <-CALLS- OrderService.PlaceOrderAsync(int, int, int) <-CONTAINS- OrderService",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "edgeType": "CONTAINS",
+              "toId": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.OrderService",
+              "direction": "Reverse",
+              "flag": "Container"
+            }
+          ]
+        },
+        {
+          "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.ProductService",
+          "label": "ProductService",
+          "depth": 2,
+          "flags": "ViaInterface, Container",
+          "details": [
+            "contains an affected member"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetAllAsync() -IMPLEMENTS-> IProductRepository.GetAllAsync() <-CALLS- ProductService.GetProductsAsync() <-CONTAINS- ProductService",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+              "edgeType": "CONTAINS",
+              "toId": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.ProductService",
+              "direction": "Reverse",
+              "flag": "Container"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeType": "Repository",
+      "entries": [
+        {
+          "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.ProductRepository",
+          "label": "ProductRepository",
+          "depth": 1,
+          "flags": "Container",
+          "details": [
+            "contains an affected member"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.AdjustStockAsync(int, int) <-CONTAINS- ProductRepository",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.AdjustStockAsync(System.Int32,System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.AdjustStockAsync(System.Int32,System.Int32)",
+              "edgeType": "CONTAINS",
+              "toId": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.ProductRepository",
+              "direction": "Reverse",
+              "flag": "Container"
+            }
+          ]
+        },
+        {
+          "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.OrderRepository",
+          "label": "OrderRepository",
+          "depth": 2,
+          "flags": "Container",
+          "details": [
+            "contains an affected member"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- dbo.usp_CreateOrder <-EXECUTES- OrderRepository.CreateAsync(int, int, int, decimal) <-CONTAINS- OrderRepository",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "proc:dbo.usp_CreateOrder",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "proc:dbo.usp_CreateOrder",
+              "edgeType": "EXECUTES",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.OrderRepository.CreateAsync(System.Int32,System.Int32,System.Int32,System.Decimal)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.OrderRepository.CreateAsync(System.Int32,System.Int32,System.Int32,System.Decimal)",
+              "edgeType": "CONTAINS",
+              "toId": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.OrderRepository",
+              "direction": "Reverse",
+              "flag": "Container"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeType": "Method",
+      "entries": [
+        {
+          "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.AdjustStockAsync(System.Int32,System.Int32)",
+          "label": "ProductRepository.AdjustStockAsync(int, int)",
+          "depth": 1,
+          "flags": "None",
+          "details": [
+            "READS",
+            "WRITES Update"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.AdjustStockAsync(int, int)",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.AdjustStockAsync(System.Int32,System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+          "label": "ProductRepository.GetAllAsync()",
+          "depth": 1,
+          "flags": "None",
+          "details": [
+            "READS"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetAllAsync()",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+          "label": "ProductRepository.GetByIdAsync(int)",
+          "depth": 1,
+          "flags": "None",
+          "details": [
+            "READS"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetByIdAsync(int)",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.OrderRepository.CreateAsync(System.Int32,System.Int32,System.Int32,System.Decimal)",
+          "label": "OrderRepository.CreateAsync(int, int, int, decimal)",
+          "depth": 2,
+          "flags": "None",
+          "details": [
+            "EXECUTES"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- dbo.usp_CreateOrder <-EXECUTES- OrderRepository.CreateAsync(int, int, int, decimal)",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "proc:dbo.usp_CreateOrder",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "proc:dbo.usp_CreateOrder",
+              "edgeType": "EXECUTES",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.OrderRepository.CreateAsync(System.Int32,System.Int32,System.Int32,System.Decimal)",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+          "label": "OrderService.PlaceOrderAsync(int, int, int)",
+          "depth": 2,
+          "flags": "ViaInterface",
+          "details": [
+            "CALLS Invocation via IOrderRepository.CreateAsync(int, int, int, decimal)",
+            "CALLS Invocation via IRepository<TEntity, TKey>.GetByIdAsync(TKey)"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetByIdAsync(int) -IMPLEMENTS-> IRepository<TEntity, TKey>.GetByIdAsync(TKey) <-CALLS- OrderService.PlaceOrderAsync(int, int, int)",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductAsync(System.Int32)",
+          "label": "ProductService.GetProductAsync(int)",
+          "depth": 2,
+          "flags": "ViaInterface",
+          "details": [
+            "CALLS Invocation via IRepository<TEntity, TKey>.GetByIdAsync(TKey)"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetByIdAsync(int) -IMPLEMENTS-> IRepository<TEntity, TKey>.GetByIdAsync(TKey) <-CALLS- ProductService.GetProductAsync(int)",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+          "label": "ProductService.GetProductsAsync()",
+          "depth": 2,
+          "flags": "ViaInterface",
+          "details": [
+            "CALLS Invocation via IProductRepository.GetAllAsync()"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetAllAsync() -IMPLEMENTS-> IProductRepository.GetAllAsync() <-CALLS- ProductService.GetProductsAsync()",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.OrdersController.Place(SampleShop.Api.Controllers.PlaceOrderRequest)",
+          "label": "OrdersController.Place(PlaceOrderRequest)",
+          "depth": 3,
+          "flags": "ViaInterface",
+          "details": [
+            "CALLS Invocation via IOrderService.PlaceOrderAsync(int, int, int)"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetByIdAsync(int) -IMPLEMENTS-> IRepository<TEntity, TKey>.GetByIdAsync(TKey) <-CALLS- OrderService.PlaceOrderAsync(int, int, int) -IMPLEMENTS-> IOrderService.PlaceOrderAsync(int, int, int) <-CALLS- OrdersController.Place(PlaceOrderRequest)",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IOrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IOrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.OrdersController.Place(SampleShop.Api.Controllers.PlaceOrderRequest)",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetAll",
+          "label": "ProductsController.GetAll()",
+          "depth": 3,
+          "flags": "ViaInterface",
+          "details": [
+            "CALLS Invocation via IProductService.GetProductsAsync()"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetAllAsync() -IMPLEMENTS-> IProductRepository.GetAllAsync() <-CALLS- ProductService.GetProductsAsync() -IMPLEMENTS-> IProductService.GetProductsAsync() <-CALLS- ProductsController.GetAll()",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductsAsync",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductsAsync",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetAll",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetById(System.Int32)",
+          "label": "ProductsController.GetById(int)",
+          "depth": 3,
+          "flags": "ViaInterface",
+          "details": [
+            "CALLS Invocation via IProductService.GetProductAsync(int)"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- ProductRepository.GetByIdAsync(int) -IMPLEMENTS-> IRepository<TEntity, TKey>.GetByIdAsync(TKey) <-CALLS- ProductService.GetProductAsync(int) -IMPLEMENTS-> IProductService.GetProductAsync(int) <-CALLS- ProductsController.GetById(int)",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductAsync(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductAsync(System.Int32)",
+              "edgeType": "IMPLEMENTS",
+              "toId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductAsync(System.Int32)",
+              "direction": "Forward",
+              "flag": "ViaInterface"
+            },
+            {
+              "fromId": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductAsync(System.Int32)",
+              "edgeType": "CALLS",
+              "toId": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetById(System.Int32)",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeType": "StoredProcedure",
+      "entries": [
+        {
+          "id": "proc:dbo.usp_CreateOrder",
+          "label": "dbo.usp_CreateOrder",
+          "depth": 1,
+          "flags": "None",
+          "details": [
+            "READS",
+            "WRITES Update"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- dbo.usp_CreateOrder",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "proc:dbo.usp_CreateOrder",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "proc:dbo.usp_GetProductById",
+          "label": "dbo.usp_GetProductById",
+          "depth": 1,
+          "flags": "None",
+          "details": [
+            "READS"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- dbo.usp_GetProductById",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "proc:dbo.usp_GetProductById",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        },
+        {
+          "id": "proc:dbo.usp_UpsertProduct",
+          "label": "dbo.usp_UpsertProduct",
+          "depth": 1,
+          "flags": "None",
+          "details": [
+            "WRITES Merge"
+          ],
+          "path": "dbo.Products.StockQuantity <-WRITES- dbo.usp_UpsertProduct",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "WRITES",
+              "toId": "proc:dbo.usp_UpsertProduct",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "nodeType": "View",
+      "entries": [
+        {
+          "id": "view:dbo.vw_ProductCatalog",
+          "label": "dbo.vw_ProductCatalog",
+          "depth": 1,
+          "flags": "None",
+          "details": [
+            "READS"
+          ],
+          "path": "dbo.Products.StockQuantity <-READS- dbo.vw_ProductCatalog",
+          "steps": [
+            {
+              "fromId": "column:dbo.Products.StockQuantity",
+              "edgeType": "READS",
+              "toId": "view:dbo.vw_ProductCatalog",
+              "direction": "Reverse",
+              "flag": "None"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "unknown": [
+    "dbo.usp_SearchProducts"
+  ],
+  "cycles": [],
+  "truncated": false,
+  "coverage": {
+    "layers": [
+      "Discovery",
+      "CodeAnalysis",
+      "Relationships",
+      "ApiSurface",
+      "Database",
+      "SqlModules",
+      "Links",
+      "Frontend",
+      "FrontendLinks"
+    ],
+    "gaps": [
+      {
+        "area": "Dynamic SQL",
+        "subject": "dbo.usp_SearchProducts",
+        "reason": "StoredProcedure is only partly analyzed (analyzability Partial); whether it is affected is unknown"
+      },
+      {
+        "area": "Interface dispatch",
+        "subject": "13 result(s) flagged ViaInterface/ViaImplementation",
+        "reason": "reached through interface or virtual dispatch: affected if the run-time implementation is the in-solution one (narrowed by receiver type)"
+      }
+    ],
+    "diagnostics": [
+      {
+        "layer": "CodeAnalysis",
+        "severity": "Info",
+        "code": "CODE010",
+        "message": "Generated type 'tests/SampleShop.Tests/SampleShop.Tests.csproj|AutoGeneratedProgram' excluded (NonSourceRoot: Microsoft.NET.Test.Sdk.Program.cs (outside the solution directory)).",
+        "location": null
+      },
+      {
+        "layer": "SqlModules",
+        "severity": "Warning",
+        "code": "SQL002",
+        "message": "'dbo.usp_SearchProducts' line 12: sp_executesql runs dynamic SQL; its reads, writes and calls are not analyzed.",
+        "location": "dbo.usp_SearchProducts:12"
+      },
+      {
+        "layer": "Links",
+        "severity": "Warning",
+        "code": "LINK001",
+        "message": "CommandText of 'command' is built at run time ('\"DELETE FROM dbo.Orders_\" + tableSuffix + \" WHERE Status = 3\"'); no link recorded. (in 'src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ado.OrderAdminCommands.PurgeAsync(System.String)')",
+        "location": "src/SampleShop.Data/Ado/OrderAdminCommands.cs:39"
+      },
+      {
+        "layer": "Links",
+        "severity": "Warning",
+        "code": "LINK001",
+        "message": "EF Core FromSqlRaw SQL is built at run time ('\"SELECT * FROM dbo.Customers ORDER BY \" + orderBy'); no link recorded. (in 'src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.SearchCustomersAsync(System.String)')",
+        "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:35"
+      }
+    ]
+  }
+}

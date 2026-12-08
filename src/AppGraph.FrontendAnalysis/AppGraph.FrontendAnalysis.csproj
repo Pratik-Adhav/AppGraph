@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Layer 7 (frontend). The analysis itself runs in tools/appgraph-ts (TypeScript compiler API, Angular compiler);
+       this project runs that tool and maps its versioned JSON contract into AppGraph.Core records. -->
+  <ItemGroup>
+    <ProjectReference Include="..\AppGraph.Core\AppGraph.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AppGraph.Tests" />
+  </ItemGroup>
+
+</Project>

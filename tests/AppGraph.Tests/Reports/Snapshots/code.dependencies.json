@@ -1,0 +1,1378 @@
+{
+  "header": {
+    "scanId": 1,
+    "startedAt": "2026-11-09T10:00:00.0000000Z",
+    "completedAt": "2026-11-09T10:00:05.0000000Z",
+    "solutionPath": "fixtures/SampleShop/SampleShop.sln",
+    "databaseName": null,
+    "schemaVersion": 2,
+    "nodeCount": 169,
+    "edgeCount": 304
+  },
+  "projectDependencies": [
+    {
+      "from": "SampleShop.Api",
+      "to": "SampleShop.Services",
+      "targetFrameworks": [
+        "net9.0"
+      ]
+    },
+    {
+      "from": "SampleShop.Services",
+      "to": "SampleShop.Data",
+      "targetFrameworks": [
+        "net9.0"
+      ]
+    },
+    {
+      "from": "SampleShop.Tests",
+      "to": "SampleShop.Services",
+      "targetFrameworks": [
+        "net9.0"
+      ]
+    }
+  ],
+  "packages": [
+    {
+      "project": "SampleShop.Api",
+      "package": "Microsoft.AspNetCore.OpenApi",
+      "version": "9.0.10"
+    },
+    {
+      "project": "SampleShop.Data",
+      "package": "Dapper",
+      "version": "2.1.66"
+    },
+    {
+      "project": "SampleShop.Data",
+      "package": "Microsoft.Data.SqlClient",
+      "version": "6.0.2"
+    },
+    {
+      "project": "SampleShop.Data",
+      "package": "Microsoft.EntityFrameworkCore.SqlServer",
+      "version": "9.0.22"
+    },
+    {
+      "project": "SampleShop.Tests",
+      "package": "Microsoft.NET.Test.Sdk",
+      "version": "17.14.1"
+    },
+    {
+      "project": "SampleShop.Tests",
+      "package": "xunit",
+      "version": "2.9.3"
+    },
+    {
+      "project": "SampleShop.Tests",
+      "package": "xunit.runner.visualstudio",
+      "version": "3.1.4"
+    }
+  ],
+  "typeDependencies": [
+    {
+      "from": "CatalogRepository",
+      "to": "Category",
+      "kind": "USES",
+      "usage": [
+        "ReturnType",
+        "ObjectCreation",
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "CatalogRepository",
+      "to": "Customer",
+      "kind": "USES",
+      "usage": [
+        "ReturnType",
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "CatalogRepository",
+      "to": "OrderAuditEntry",
+      "kind": "USES",
+      "usage": [
+        "ReturnType",
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "CatalogRepository",
+      "to": "SampleShopDbContext",
+      "kind": "USES",
+      "usage": [
+        "Field",
+        "ConstructorInjection"
+      ]
+    },
+    {
+      "from": "IOrderRepository",
+      "to": "IRepository<TEntity, TKey>",
+      "kind": "INHERITS",
+      "usage": []
+    },
+    {
+      "from": "IOrderRepository",
+      "to": "Order",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "IOrderService",
+      "to": "Order",
+      "kind": "USES",
+      "usage": [
+        "ReturnType"
+      ]
+    },
+    {
+      "from": "IProductRepository",
+      "to": "IRepository<TEntity, TKey>",
+      "kind": "INHERITS",
+      "usage": []
+    },
+    {
+      "from": "IProductRepository",
+      "to": "Product",
+      "kind": "USES",
+      "usage": [
+        "ReturnType",
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "IProductService",
+      "to": "Product",
+      "kind": "USES",
+      "usage": [
+        "ReturnType"
+      ]
+    },
+    {
+      "from": "Order",
+      "to": "OrderStatus",
+      "kind": "USES",
+      "usage": [
+        "Property",
+        "StaticMemberAccess"
+      ]
+    },
+    {
+      "from": "OrderRepository",
+      "to": "IDbConnectionFactory",
+      "kind": "USES",
+      "usage": [
+        "ConstructorInjection"
+      ]
+    },
+    {
+      "from": "OrderRepository",
+      "to": "IOrderRepository",
+      "kind": "IMPLEMENTS",
+      "usage": []
+    },
+    {
+      "from": "OrderRepository",
+      "to": "Order",
+      "kind": "USES",
+      "usage": [
+        "ReturnType",
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "OrderRepository",
+      "to": "RepositoryBase",
+      "kind": "INHERITS",
+      "usage": []
+    },
+    {
+      "from": "OrderService",
+      "to": "IOrderRepository",
+      "kind": "USES",
+      "usage": [
+        "Field",
+        "ConstructorInjection"
+      ]
+    },
+    {
+      "from": "OrderService",
+      "to": "IOrderService",
+      "kind": "IMPLEMENTS",
+      "usage": []
+    },
+    {
+      "from": "OrderService",
+      "to": "IPricingService",
+      "kind": "USES",
+      "usage": [
+        "Field",
+        "ConstructorInjection"
+      ]
+    },
+    {
+      "from": "OrderService",
+      "to": "IProductRepository",
+      "kind": "USES",
+      "usage": [
+        "Field",
+        "ConstructorInjection"
+      ]
+    },
+    {
+      "from": "OrderService",
+      "to": "Order",
+      "kind": "USES",
+      "usage": [
+        "ReturnType"
+      ]
+    },
+    {
+      "from": "OrderService",
+      "to": "Product",
+      "kind": "USES",
+      "usage": [
+        "Local"
+      ]
+    },
+    {
+      "from": "OrderService",
+      "to": "ProductNotFoundException",
+      "kind": "USES",
+      "usage": [
+        "ObjectCreation"
+      ]
+    },
+    {
+      "from": "OrdersController",
+      "to": "IOrderService",
+      "kind": "USES",
+      "usage": [
+        "Field",
+        "ConstructorInjection"
+      ]
+    },
+    {
+      "from": "OrdersController",
+      "to": "Order",
+      "kind": "USES",
+      "usage": [
+        "ReturnType",
+        "Local"
+      ]
+    },
+    {
+      "from": "OrdersController",
+      "to": "PlaceOrderRequest",
+      "kind": "USES",
+      "usage": [
+        "Parameter"
+      ]
+    },
+    {
+      "from": "PricingService",
+      "to": "IPricingService",
+      "kind": "IMPLEMENTS",
+      "usage": []
+    },
+    {
+      "from": "PricingService",
+      "to": "PricingService.PriceBreak",
+      "kind": "USES",
+      "usage": [
+        "Field",
+        "ObjectCreation",
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "PricingService",
+      "to": "Product",
+      "kind": "USES",
+      "usage": [
+        "Parameter"
+      ]
+    },
+    {
+      "from": "PricingServiceTests",
+      "to": "PricingService",
+      "kind": "USES",
+      "usage": [
+        "Field",
+        "ObjectCreation"
+      ]
+    },
+    {
+      "from": "ProductRepository",
+      "to": "IDbConnectionFactory",
+      "kind": "USES",
+      "usage": [
+        "ConstructorInjection"
+      ]
+    },
+    {
+      "from": "ProductRepository",
+      "to": "IProductRepository",
+      "kind": "IMPLEMENTS",
+      "usage": []
+    },
+    {
+      "from": "ProductRepository",
+      "to": "Product",
+      "kind": "USES",
+      "usage": [
+        "ReturnType",
+        "Local",
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "ProductRepository",
+      "to": "RepositoryBase",
+      "kind": "INHERITS",
+      "usage": []
+    },
+    {
+      "from": "ProductService",
+      "to": "IProductRepository",
+      "kind": "USES",
+      "usage": [
+        "Field",
+        "ConstructorInjection"
+      ]
+    },
+    {
+      "from": "ProductService",
+      "to": "IProductService",
+      "kind": "IMPLEMENTS",
+      "usage": []
+    },
+    {
+      "from": "ProductService",
+      "to": "Product",
+      "kind": "USES",
+      "usage": [
+        "ReturnType"
+      ]
+    },
+    {
+      "from": "ProductsController",
+      "to": "IProductService",
+      "kind": "USES",
+      "usage": [
+        "Field",
+        "ConstructorInjection"
+      ]
+    },
+    {
+      "from": "ProductsController",
+      "to": "Product",
+      "kind": "USES",
+      "usage": [
+        "ReturnType",
+        "Local"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "HealthEndpoints",
+      "kind": "USES",
+      "usage": [
+        "StaticMemberAccess"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "IDbConnectionFactory",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "IOrderRepository",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "IOrderService",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "IPricingService",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "IProductRepository",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "IProductService",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "OrderRepository",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "OrderService",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "PricingService",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "ProductRepository",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "ProductService",
+      "kind": "USES",
+      "usage": [
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "Program",
+      "to": "SqlConnectionFactory",
+      "kind": "USES",
+      "usage": [
+        "ObjectCreation"
+      ]
+    },
+    {
+      "from": "RepositoryBase",
+      "to": "IDbConnectionFactory",
+      "kind": "USES",
+      "usage": [
+        "Property",
+        "ConstructorParameter"
+      ]
+    },
+    {
+      "from": "SampleShopDbContext",
+      "to": "Category",
+      "kind": "USES",
+      "usage": [
+        "Property"
+      ]
+    },
+    {
+      "from": "SampleShopDbContext",
+      "to": "Customer",
+      "kind": "USES",
+      "usage": [
+        "Property"
+      ]
+    },
+    {
+      "from": "SampleShopDbContext",
+      "to": "OrderAuditEntry",
+      "kind": "USES",
+      "usage": [
+        "Property",
+        "TypeArgument"
+      ]
+    },
+    {
+      "from": "SqlConnectionFactory",
+      "to": "IDbConnectionFactory",
+      "kind": "IMPLEMENTS",
+      "usage": []
+    }
+  ],
+  "typeCoupling": [
+    {
+      "type": "Program",
+      "role": "Class",
+      "dependsOn": 13,
+      "dependedOnBy": 0
+    },
+    {
+      "type": "OrderService",
+      "role": "Service",
+      "dependsOn": 7,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "Product",
+      "role": "Class",
+      "dependsOn": 0,
+      "dependedOnBy": 7
+    },
+    {
+      "type": "IProductRepository",
+      "role": "Repository",
+      "dependsOn": 2,
+      "dependedOnBy": 4
+    },
+    {
+      "type": "Order",
+      "role": "Class",
+      "dependsOn": 1,
+      "dependedOnBy": 5
+    },
+    {
+      "type": "IDbConnectionFactory",
+      "role": "Service",
+      "dependsOn": 0,
+      "dependedOnBy": 5
+    },
+    {
+      "type": "IOrderRepository",
+      "role": "Repository",
+      "dependsOn": 2,
+      "dependedOnBy": 3
+    },
+    {
+      "type": "OrderRepository",
+      "role": "Repository",
+      "dependsOn": 4,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "PricingService",
+      "role": "Service",
+      "dependsOn": 3,
+      "dependedOnBy": 2
+    },
+    {
+      "type": "ProductRepository",
+      "role": "Repository",
+      "dependsOn": 4,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "CatalogRepository",
+      "role": "Repository",
+      "dependsOn": 4,
+      "dependedOnBy": 0
+    },
+    {
+      "type": "IOrderService",
+      "role": "Service",
+      "dependsOn": 1,
+      "dependedOnBy": 3
+    },
+    {
+      "type": "IProductService",
+      "role": "Service",
+      "dependsOn": 1,
+      "dependedOnBy": 3
+    },
+    {
+      "type": "ProductService",
+      "role": "Service",
+      "dependsOn": 3,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "SampleShopDbContext",
+      "role": "Repository",
+      "dependsOn": 3,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "IPricingService",
+      "role": "Service",
+      "dependsOn": 0,
+      "dependedOnBy": 3
+    },
+    {
+      "type": "OrdersController",
+      "role": "Controller",
+      "dependsOn": 3,
+      "dependedOnBy": 0
+    },
+    {
+      "type": "RepositoryBase",
+      "role": "Class",
+      "dependsOn": 1,
+      "dependedOnBy": 2
+    },
+    {
+      "type": "Category",
+      "role": "Class",
+      "dependsOn": 0,
+      "dependedOnBy": 2
+    },
+    {
+      "type": "Customer",
+      "role": "Class",
+      "dependsOn": 0,
+      "dependedOnBy": 2
+    },
+    {
+      "type": "IRepository<TEntity, TKey>",
+      "role": "Repository",
+      "dependsOn": 0,
+      "dependedOnBy": 2
+    },
+    {
+      "type": "OrderAuditEntry",
+      "role": "Class",
+      "dependsOn": 0,
+      "dependedOnBy": 2
+    },
+    {
+      "type": "ProductsController",
+      "role": "Controller",
+      "dependsOn": 2,
+      "dependedOnBy": 0
+    },
+    {
+      "type": "SqlConnectionFactory",
+      "role": "Service",
+      "dependsOn": 1,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "HealthEndpoints",
+      "role": "Class",
+      "dependsOn": 0,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "OrderStatus",
+      "role": "Enum",
+      "dependsOn": 0,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "PlaceOrderRequest",
+      "role": "Record",
+      "dependsOn": 0,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "PricingService.PriceBreak",
+      "role": "RecordStruct",
+      "dependsOn": 0,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "PricingServiceTests",
+      "role": "Class",
+      "dependsOn": 1,
+      "dependedOnBy": 0
+    },
+    {
+      "type": "ProductNotFoundException",
+      "role": "Class",
+      "dependsOn": 0,
+      "dependedOnBy": 1
+    },
+    {
+      "type": "Money",
+      "role": "RecordStruct",
+      "dependsOn": 0,
+      "dependedOnBy": 0
+    },
+    {
+      "type": "OrderAdminCommands",
+      "role": "Repository",
+      "dependsOn": 0,
+      "dependedOnBy": 0
+    },
+    {
+      "type": "PagedResult<T>",
+      "role": "Record",
+      "dependsOn": 0,
+      "dependedOnBy": 0
+    },
+    {
+      "type": "StatusController",
+      "role": "Controller",
+      "dependsOn": 0,
+      "dependedOnBy": 0
+    },
+    {
+      "type": "TextNormalizer",
+      "role": "Class",
+      "dependsOn": 0,
+      "dependedOnBy": 0
+    }
+  ],
+  "diBindings": [
+    {
+      "service": "IDbConnectionFactory",
+      "implementation": "SqlConnectionFactory",
+      "lifetime": "Singleton",
+      "location": "src/SampleShop.Api/Program.cs:10"
+    },
+    {
+      "service": "IOrderRepository",
+      "implementation": "OrderRepository",
+      "lifetime": "Scoped",
+      "location": "src/SampleShop.Api/Program.cs:12"
+    },
+    {
+      "service": "IOrderService",
+      "implementation": "OrderService",
+      "lifetime": "Scoped",
+      "location": "src/SampleShop.Api/Program.cs:15"
+    },
+    {
+      "service": "IPricingService",
+      "implementation": "PricingService",
+      "lifetime": "Singleton",
+      "location": "src/SampleShop.Api/Program.cs:13"
+    },
+    {
+      "service": "IProductRepository",
+      "implementation": "ProductRepository",
+      "lifetime": "Scoped",
+      "location": "src/SampleShop.Api/Program.cs:11"
+    },
+    {
+      "service": "IProductService",
+      "implementation": "ProductService",
+      "lifetime": "Scoped",
+      "location": "src/SampleShop.Api/Program.cs:14"
+    }
+  ],
+  "methodDependencies": [
+    {
+      "caller": "CatalogRepository.AddCategoryAsync(string)",
+      "callee": "Category.Category() (implicit)",
+      "kind": "ObjectCreation",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "CatalogRepository.AddCategoryAsync(string)",
+      "callee": "Category.Name",
+      "kind": "PropertySet",
+      "receiver": "Category",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "CatalogRepository.AddCategoryAsync(string)",
+      "callee": "SampleShopDbContext.Categories",
+      "kind": "PropertyGet",
+      "receiver": "SampleShopDbContext",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "CatalogRepository.GetAuditTrailAsync(int)",
+      "callee": "SampleShopDbContext.AuditEntries",
+      "kind": "PropertyGet",
+      "receiver": "SampleShopDbContext",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "CatalogRepository.GetCategoriesAsync()",
+      "callee": "Category.Name",
+      "kind": "PropertyGet",
+      "receiver": "Category",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "CatalogRepository.GetCategoriesAsync()",
+      "callee": "SampleShopDbContext.Categories",
+      "kind": "PropertyGet",
+      "receiver": "SampleShopDbContext",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "CatalogRepository.RenameCustomerAsync(int, string)",
+      "callee": "Customer.CustomerId",
+      "kind": "PropertyGet",
+      "receiver": "Customer",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "CatalogRepository.RenameCustomerAsync(int, string)",
+      "callee": "Customer.FullName",
+      "kind": "PropertyGet",
+      "receiver": "Customer",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "CatalogRepository.RenameCustomerAsync(int, string)",
+      "callee": "SampleShopDbContext.People",
+      "kind": "PropertyGet",
+      "receiver": "SampleShopDbContext",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "CatalogRepository.SearchCustomersAsync(string)",
+      "callee": "SampleShopDbContext.People",
+      "kind": "PropertyGet",
+      "receiver": "SampleShopDbContext",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "Money.Add(Money)",
+      "callee": "Money.Amount",
+      "kind": "PropertyGet",
+      "receiver": "Money",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "Money.Add(Money)",
+      "callee": "Money.Amount",
+      "kind": "PropertySet",
+      "receiver": "Money",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "Money.Add(Money)",
+      "callee": "Money.Currency",
+      "kind": "PropertyGet",
+      "receiver": "Money",
+      "sites": 2,
+      "possibleTargets": []
+    },
+    {
+      "caller": "Money.ToString()",
+      "callee": "Money.Amount",
+      "kind": "PropertyGet",
+      "receiver": "Money",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "Money.ToString()",
+      "callee": "Money.Currency",
+      "kind": "PropertyGet",
+      "receiver": "Money",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "Money.Zero(string)",
+      "callee": "Money.Money(decimal, string)",
+      "kind": "ObjectCreation",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "Order.CanBeCancelled()",
+      "callee": "Order.Status",
+      "kind": "PropertyGet",
+      "receiver": "Order",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "OrderRepository.CreateAsync(int, int, int, decimal)",
+      "callee": "IDbConnectionFactory.Create()",
+      "kind": "Invocation",
+      "receiver": "IDbConnectionFactory",
+      "sites": 1,
+      "possibleTargets": [
+        "SqlConnectionFactory.Create()"
+      ]
+    },
+    {
+      "caller": "OrderRepository.CreateAsync(int, int, int, decimal)",
+      "callee": "RepositoryBase.Connections",
+      "kind": "PropertyGet",
+      "receiver": "OrderRepository",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "OrderRepository.GetByIdAsync(int)",
+      "callee": "IDbConnectionFactory.Create()",
+      "kind": "Invocation",
+      "receiver": "IDbConnectionFactory",
+      "sites": 1,
+      "possibleTargets": [
+        "SqlConnectionFactory.Create()"
+      ]
+    },
+    {
+      "caller": "OrderRepository.GetByIdAsync(int)",
+      "callee": "RepositoryBase.Connections",
+      "kind": "PropertyGet",
+      "receiver": "OrderRepository",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "OrderRepository.OrderRepository(IDbConnectionFactory)",
+      "callee": "RepositoryBase.RepositoryBase(IDbConnectionFactory)",
+      "kind": "ConstructorInitializer",
+      "receiver": "RepositoryBase",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "OrderService.GetOrderAsync(int)",
+      "callee": "IRepository<TEntity, TKey>.GetByIdAsync(TKey)",
+      "kind": "Invocation",
+      "receiver": "IOrderRepository",
+      "sites": 1,
+      "possibleTargets": [
+        "OrderRepository.GetByIdAsync(int)"
+      ]
+    },
+    {
+      "caller": "OrderService.PlaceOrderAsync(int, int, int)",
+      "callee": "IOrderRepository.CreateAsync(int, int, int, decimal)",
+      "kind": "Invocation",
+      "receiver": "IOrderRepository",
+      "sites": 1,
+      "possibleTargets": [
+        "OrderRepository.CreateAsync(int, int, int, decimal)"
+      ]
+    },
+    {
+      "caller": "OrderService.PlaceOrderAsync(int, int, int)",
+      "callee": "IPricingService.CalculateTotal(decimal, int)",
+      "kind": "Invocation",
+      "receiver": "IPricingService",
+      "sites": 1,
+      "possibleTargets": [
+        "PricingService.CalculateTotal(decimal, int)"
+      ]
+    },
+    {
+      "caller": "OrderService.PlaceOrderAsync(int, int, int)",
+      "callee": "IRepository<TEntity, TKey>.GetByIdAsync(TKey)",
+      "kind": "Invocation",
+      "receiver": "IProductRepository",
+      "sites": 1,
+      "possibleTargets": [
+        "ProductRepository.GetByIdAsync(int)"
+      ]
+    },
+    {
+      "caller": "OrderService.PlaceOrderAsync(int, int, int)",
+      "callee": "Product.StockQuantity",
+      "kind": "PropertyGet",
+      "receiver": "Product",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "OrderService.PlaceOrderAsync(int, int, int)",
+      "callee": "Product.UnitPrice",
+      "kind": "PropertyGet",
+      "receiver": "Product",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "OrderService.PlaceOrderAsync(int, int, int)",
+      "callee": "ProductNotFoundException.ProductNotFoundException(int)",
+      "kind": "ObjectCreation",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "OrdersController.GetById(int)",
+      "callee": "IOrderService.GetOrderAsync(int)",
+      "kind": "Invocation",
+      "receiver": "IOrderService",
+      "sites": 1,
+      "possibleTargets": [
+        "OrderService.GetOrderAsync(int)"
+      ]
+    },
+    {
+      "caller": "OrdersController.Place(PlaceOrderRequest)",
+      "callee": "IOrderService.PlaceOrderAsync(int, int, int)",
+      "kind": "Invocation",
+      "receiver": "IOrderService",
+      "sites": 1,
+      "possibleTargets": [
+        "OrderService.PlaceOrderAsync(int, int, int)"
+      ]
+    },
+    {
+      "caller": "OrdersController.Place(PlaceOrderRequest)",
+      "callee": "PlaceOrderRequest.CustomerId",
+      "kind": "PropertyGet",
+      "receiver": "PlaceOrderRequest",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "OrdersController.Place(PlaceOrderRequest)",
+      "callee": "PlaceOrderRequest.ProductId",
+      "kind": "PropertyGet",
+      "receiver": "PlaceOrderRequest",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "OrdersController.Place(PlaceOrderRequest)",
+      "callee": "PlaceOrderRequest.Quantity",
+      "kind": "PropertyGet",
+      "receiver": "PlaceOrderRequest",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingService (initializer)",
+      "callee": "PricingService.PriceBreak.PriceBreak(int, decimal)",
+      "kind": "ObjectCreation",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingService.CalculateTotal(Product, int)",
+      "callee": "PricingService.CalculateTotal(decimal, int)",
+      "kind": "Invocation",
+      "receiver": "PricingService",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingService.CalculateTotal(Product, int)",
+      "callee": "Product.UnitPrice",
+      "kind": "PropertyGet",
+      "receiver": "Product",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingService.CalculateTotal(decimal, int)",
+      "callee": "PricingService.ApplyDiscount(decimal, decimal)",
+      "kind": "Invocation",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingService.CalculateTotal(decimal, int)",
+      "callee": "PricingService.PriceBreak.Discount",
+      "kind": "PropertyGet",
+      "receiver": "PricingService.PriceBreak",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingService.CalculateTotal(decimal, int)",
+      "callee": "PricingService.PriceBreak.MinQuantity",
+      "kind": "PropertyGet",
+      "receiver": "PricingService.PriceBreak",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingServiceTests (initializer)",
+      "callee": "PricingService.PricingService() (implicit)",
+      "kind": "ObjectCreation",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingServiceTests.At_bulk_threshold_applies_discount()",
+      "callee": "PricingService.CalculateTotal(decimal, int)",
+      "kind": "Invocation",
+      "receiver": "PricingService",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingServiceTests.Below_bulk_threshold_charges_full_price()",
+      "callee": "PricingService.CalculateTotal(decimal, int)",
+      "kind": "Invocation",
+      "receiver": "PricingService",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "PricingServiceTests.Non_positive_quantity_throws()",
+      "callee": "PricingService.CalculateTotal(decimal, int)",
+      "kind": "Invocation",
+      "receiver": "PricingService",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "ProductNotFoundException.ProductNotFoundException(int)",
+      "callee": "ProductNotFoundException.ProductId",
+      "kind": "PropertySet",
+      "receiver": "ProductNotFoundException",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "ProductRepository.AdjustStockAsync(int, int)",
+      "callee": "IDbConnectionFactory.Create()",
+      "kind": "Invocation",
+      "receiver": "IDbConnectionFactory",
+      "sites": 1,
+      "possibleTargets": [
+        "SqlConnectionFactory.Create()"
+      ]
+    },
+    {
+      "caller": "ProductRepository.AdjustStockAsync(int, int)",
+      "callee": "RepositoryBase.Connections",
+      "kind": "PropertyGet",
+      "receiver": "ProductRepository",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "ProductRepository.GetAllAsync()",
+      "callee": "IDbConnectionFactory.Create()",
+      "kind": "Invocation",
+      "receiver": "IDbConnectionFactory",
+      "sites": 1,
+      "possibleTargets": [
+        "SqlConnectionFactory.Create()"
+      ]
+    },
+    {
+      "caller": "ProductRepository.GetAllAsync()",
+      "callee": "RepositoryBase.Connections",
+      "kind": "PropertyGet",
+      "receiver": "ProductRepository",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "ProductRepository.GetByIdAsync(int)",
+      "callee": "IDbConnectionFactory.Create()",
+      "kind": "Invocation",
+      "receiver": "IDbConnectionFactory",
+      "sites": 1,
+      "possibleTargets": [
+        "SqlConnectionFactory.Create()"
+      ]
+    },
+    {
+      "caller": "ProductRepository.GetByIdAsync(int)",
+      "callee": "RepositoryBase.Connections",
+      "kind": "PropertyGet",
+      "receiver": "ProductRepository",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "ProductRepository.ProductRepository(IDbConnectionFactory)",
+      "callee": "RepositoryBase.RepositoryBase(IDbConnectionFactory)",
+      "kind": "ConstructorInitializer",
+      "receiver": "RepositoryBase",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "ProductRepository.SearchAsync(string, bool)",
+      "callee": "IDbConnectionFactory.Create()",
+      "kind": "Invocation",
+      "receiver": "IDbConnectionFactory",
+      "sites": 1,
+      "possibleTargets": [
+        "SqlConnectionFactory.Create()"
+      ]
+    },
+    {
+      "caller": "ProductRepository.SearchAsync(string, bool)",
+      "callee": "RepositoryBase.Connections",
+      "kind": "PropertyGet",
+      "receiver": "ProductRepository",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "ProductService.GetProductAsync(int)",
+      "callee": "IRepository<TEntity, TKey>.GetByIdAsync(TKey)",
+      "kind": "Invocation",
+      "receiver": "IProductRepository",
+      "sites": 1,
+      "possibleTargets": [
+        "ProductRepository.GetByIdAsync(int)"
+      ]
+    },
+    {
+      "caller": "ProductService.GetProductsAsync()",
+      "callee": "IProductRepository.GetAllAsync()",
+      "kind": "Invocation",
+      "receiver": "IProductRepository",
+      "sites": 1,
+      "possibleTargets": [
+        "ProductRepository.GetAllAsync()"
+      ]
+    },
+    {
+      "caller": "ProductsController.GetAll()",
+      "callee": "IProductService.GetProductsAsync()",
+      "kind": "Invocation",
+      "receiver": "IProductService",
+      "sites": 1,
+      "possibleTargets": [
+        "ProductService.GetProductsAsync()"
+      ]
+    },
+    {
+      "caller": "ProductsController.GetById(int)",
+      "callee": "IProductService.GetProductAsync(int)",
+      "kind": "Invocation",
+      "receiver": "IProductService",
+      "sites": 1,
+      "possibleTargets": [
+        "ProductService.GetProductAsync(int)"
+      ]
+    },
+    {
+      "caller": "Program.<Main>$(string[])",
+      "callee": "HealthEndpoints.GetHealth()",
+      "kind": "MethodReference",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "Program.<Main>$(string[])",
+      "callee": "IPricingService.CalculateTotal(decimal, int)",
+      "kind": "Invocation",
+      "receiver": "IPricingService",
+      "sites": 1,
+      "possibleTargets": [
+        "PricingService.CalculateTotal(decimal, int)"
+      ]
+    },
+    {
+      "caller": "Program.<Main>$(string[])",
+      "callee": "SqlConnectionFactory.SqlConnectionFactory(string)",
+      "kind": "ObjectCreation",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "RepositoryBase.RepositoryBase(IDbConnectionFactory)",
+      "callee": "RepositoryBase.Connections",
+      "kind": "PropertySet",
+      "receiver": "RepositoryBase",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "SampleShopDbContext.OnModelCreating(ModelBuilder)",
+      "callee": "OrderAuditEntry.AuditId",
+      "kind": "PropertyGet",
+      "receiver": "OrderAuditEntry",
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "TextNormalizer.Collapse(string)",
+      "callee": "TextNormalizer.Normalize(string)",
+      "kind": "Invocation",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    },
+    {
+      "caller": "TextNormalizer.Normalize(string)",
+      "callee": "TextNormalizer.Collapse(string)",
+      "kind": "Invocation",
+      "receiver": null,
+      "sites": 1,
+      "possibleTargets": []
+    }
+  ],
+  "cycles": [
+    {
+      "level": "Method",
+      "members": [
+        "TextNormalizer.Collapse(string)",
+        "TextNormalizer.Normalize(string)"
+      ]
+    }
+  ],
+  "coverage": {
+    "layers": [
+      "Discovery",
+      "CodeAnalysis",
+      "Relationships"
+    ],
+    "gaps": [
+      {
+        "area": "Generated code",
+        "subject": "SampleShop.Tests",
+        "reason": "Generated type 'tests/SampleShop.Tests/SampleShop.Tests.csproj|AutoGeneratedProgram' excluded (NonSourceRoot: Microsoft.NET.Test.Sdk.Program.cs (outside the solution directory))."
+      },
+      {
+        "area": "Compiler-synthesized member",
+        "subject": "Category.Category() (implicit)",
+        "reason": "no source: it is a call target only and its body is not analyzed"
+      },
+      {
+        "area": "Compiler-synthesized member",
+        "subject": "PricingService.PricingService() (implicit)",
+        "reason": "no source: it is a call target only and its body is not analyzed"
+      },
+      {
+        "area": "External calls",
+        "subject": "103 call sites to 68 external members",
+        "reason": "calls into framework and package assemblies are recorded on the calling member but are not followed (external code is not analyzed)"
+      }
+    ],
+    "diagnostics": [
+      {
+        "layer": "CodeAnalysis",
+        "severity": "Info",
+        "code": "CODE010",
+        "message": "Generated type 'tests/SampleShop.Tests/SampleShop.Tests.csproj|AutoGeneratedProgram' excluded (NonSourceRoot: Microsoft.NET.Test.Sdk.Program.cs (outside the solution directory)).",
+        "location": null
+      }
+    ]
+  }
+}

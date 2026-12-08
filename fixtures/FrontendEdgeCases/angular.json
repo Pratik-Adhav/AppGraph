@@ -1,0 +1,80 @@
+{
+  // Stage 7a edge cases. Comments and trailing commas are accepted here, as by the Angular CLI.
+  "version": 1,
+  "newProjectRoot": "projects",
+  "projects": {
+    "admin": {
+      "projectType": "application",
+      "root": "projects/admin",
+      "sourceRoot": "projects/admin/src",
+      "prefix": "adm",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/admin/src/main.ts",
+            "tsConfig": "projects/admin/tsconfig.app.json",
+          },
+          "configurations": {
+            "production": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/admin/src/environments/environment.ts",
+                  "with": "projects/admin/src/environments/environment.prod.ts"
+                }
+              ]
+            },
+            // Points at a file that does not exist: FE105.
+            "staging": {
+              "fileReplacements": [
+                {
+                  "replace": "projects/admin/src/environments/environment.ts",
+                  "with": "projects/admin/src/environments/environment.staging.ts"
+                }
+              ]
+            }
+          },
+          // Not one of the configurations above: FE114.
+          "defaultConfiguration": "release"
+        }
+      }
+    },
+    // A library, declared with "targets" instead of "architect".
+    "shared-ui": {
+      "projectType": "library",
+      "root": "projects/shared-ui",
+      "sourceRoot": "projects/shared-ui/src",
+      "prefix": "lib",
+      "targets": {
+        "build": {
+          "builder": "@angular/build:ng-packagr",
+          "options": {
+            "project": "projects/shared-ui/ng-package.json",
+            "tsConfig": "projects/shared-ui/tsconfig.lib.json"
+          }
+        }
+      }
+    },
+    // Its tsConfig does not exist: FE106 (Error).
+    "broken": {
+      "projectType": "application",
+      "root": "projects/broken",
+      "architect": {
+        "build": {
+          "builder": "@angular/build:application",
+          "options": {
+            "browser": "projects/broken/src/main.ts",
+            "tsConfig": "projects/broken/tsconfig.app.json"
+          }
+        }
+      }
+    },
+    // No projectType (FE108) and no build target (FE109).
+    "docs": {
+      "root": "projects/docs",
+      "architect": {
+        "lint": { "builder": "@angular-eslint/builder:lint" }
+      }
+    },
+  },
+}

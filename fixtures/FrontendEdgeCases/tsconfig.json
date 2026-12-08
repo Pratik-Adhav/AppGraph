@@ -1,0 +1,9 @@
+{
+  // Shared compiler options; projects extend this file.
+  "compilerOptions": {
+    "strict": true,
+    "target": "ES2022",
+    "module": "preserve",
+    "skipLibCheck": true,
+  },
+}

@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- version from Directory.Packages.props -->
+    <PackageReference Include="Dapper" />
+    <!-- VersionOverride wins over the central version -->
+    <PackageReference Include="Serilog" VersionOverride="3.1.1" />
+    <!-- no central version: DISC022 -->
+    <PackageReference Include="Polly" />
+  </ItemGroup>
+
+</Project>

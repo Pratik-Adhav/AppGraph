@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\AppGraph.Core\AppGraph.Core.csproj" />
+    <!-- Layer 2 analyzes the Roslyn solution that Layer 1 loaded (LoadedSolution); Roslyn packages flow from here. -->
+    <ProjectReference Include="..\AppGraph.Discovery\AppGraph.Discovery.csproj" />
+    <!-- Layer 3c links C# to SQL objects: SQL names/texts are resolved and parsed with DbAnalysis (ScriptDom + catalog). -->
+    <ProjectReference Include="..\AppGraph.DbAnalysis\AppGraph.DbAnalysis.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Route templates are combined/tokenized/parsed with ASP.NET Core's own implementations
+      (AttributeRouteModel.CombineTemplates/ReplaceTokens, RoutePatternFactory.Parse) for exact framework semantics.
+    -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AppGraph.Tests" />
+  </ItemGroup>
+
+</Project>

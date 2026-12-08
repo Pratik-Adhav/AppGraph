@@ -1,0 +1,9 @@
+{
+  // The SampleShop fixture: ./appgraph --config fixtures/SampleShop/appgraph.json scan
+  // Read-only login created by db/deploy.sh; its password comes from APPGRAPH_SQL_PASSWORD.
+  "solution": "SampleShop.sln",
+  "frontend": "ui",
+  "frontendConfiguration": "development",
+  "database": "Server=localhost,1433;Database=SampleShopDb;User Id=appgraph_reader;Encrypt=True;TrustServerCertificate=True",
+  "output": "../../out"
+}
