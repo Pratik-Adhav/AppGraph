@@ -587,21 +587,25 @@ With stored procedures: `POST /api/orders > OrdersController.Place ~> OrderServi
 AppGraph never writes into your application: the pack stays in AppGraph's `out/`, and the application's agent
 instructions point there. You run `./appgraph scan` yourself whenever you want the map refreshed; the agent never does.
 
-**Claude Code.** Put a `CLAUDE.md` in the folder you start Claude Code in, or a parent folder (Claude Code also reads
-`CLAUDE.md` files in parent folders). For OnlineCourse it is `/Users/pratikadhav/CWD/AngularDotnet/CLAUDE.md`, which covers
-sessions in both `OnlineCourse.API` and `online-course-ui`. It tells the agent to:
-1. read `/Users/pratikadhav/CWD/AppGraph/out/latest-run.txt` to find the latest scan;
-2. read that scan's `context/index.md`, then only the feature files the task touches (whole: they are never cut);
-3. open code straight from the `locations:` lines instead of searching;
-4. use `./appgraph query impact|callers|paths|screens|api-calls <name>` for impact and call questions;
-5. never run `./appgraph scan`, trust the code when the map is outdated, never read `reports/` or JSON,
-   and skip the map when the user names the exact file or gives a stack trace.
+**The instructions file.** Two ready-made templates: `docs/claude-instructions.md` (Claude Code, and other agents that can
+read AppGraph's `out/`) and `docs/copilot-instructions.md` (GitHub Copilot). Copy the right one into the instructions file of
+the application you scanned and fill in the placeholders listed in its comment block.
+Its core rule: **the map says where to look, the code says what is true.** The agent reads the map first instead of
+searching, then confirms everything it states or changes in the code, treats `~>` / `=>?` links as possibilities to check,
+trusts the code when the map is outdated, never runs `./appgraph scan`, and never reads `reports/` or JSON.
+The template costs about 1,000 tokens per session; it pays for itself on the first task that would otherwise need searching.
+
+- **Claude Code:** `CLAUDE.md` in the folder you start Claude Code in, or a parent folder of the app's repositories (Claude
+  Code also reads `CLAUDE.md` in parent folders). For OnlineCourse: `/Users/pratikadhav/CWD/AngularDotnet/CLAUDE.md`, which
+  covers sessions in both `OnlineCourse.API` and `online-course-ui`. Don't put it higher up than the app: every project
+  below that folder would load it.
+- **GitHub Copilot:** `.github/copilot-instructions.md` in each repository you open. Copilot does not read parent folders
+  and usually cannot read files outside the open solution, so the map is copied into the repository (`.appgraph/`) after
+  each scan with one command; the template's comment block has the commands (macOS and Windows) and the setup steps.
+- **Other agents:** `AGENTS.md`, or the file your agent reads.
 
 The first time, Claude Code may ask permission to read `/Users/pratikadhav/CWD/AppGraph/out` (outside its project) and to run
 `./appgraph query`; allow them, or add the folder once with `/add-dir /Users/pratikadhav/CWD/AppGraph/out`.
-
-**GitHub Copilot.** It has no parent-folder instructions: copy the same text into `.github/copilot-instructions.md` of each
-repository you open (`OnlineCourse.API`, `online-course-ui`).
 
 **Token budget.** Each feature file aims at 2,000 estimated tokens, but that is a soft target: nothing is ever cut. A file over
 it is marked in `index.md` as `(over 2000: large, complete)`, so the agent knows its size before reading.
