@@ -1,0 +1,1673 @@
+{
+  "header": {
+    "scanId": 1,
+    "startedAt": "2026-11-09T10:00:00.0000000Z",
+    "completedAt": "2026-11-09T10:00:05.0000000Z",
+    "solutionPath": "fixtures/SampleShop/SampleShop.sln",
+    "databaseName": null,
+    "schemaVersion": 2,
+    "nodeCount": 169,
+    "edgeCount": 304
+  },
+  "totals": [
+    {
+      "name": "Projects analyzed",
+      "value": 5
+    },
+    {
+      "name": "Projects skipped",
+      "value": 0
+    },
+    {
+      "name": "Namespaces",
+      "value": 10
+    },
+    {
+      "name": "Types",
+      "value": 35
+    },
+    {
+      "name": "  Class",
+      "value": 23
+    },
+    {
+      "name": "  Enum",
+      "value": 1
+    },
+    {
+      "name": "  Interface",
+      "value": 7
+    },
+    {
+      "name": "  Record",
+      "value": 2
+    },
+    {
+      "name": "  RecordStruct",
+      "value": 2
+    },
+    {
+      "name": "Members (methods, constructors, properties, ...)",
+      "value": 104
+    },
+    {
+      "name": "  Constructor",
+      "value": 16
+    },
+    {
+      "name": "  LocalFunction",
+      "value": 1
+    },
+    {
+      "name": "  Method",
+      "value": 49
+    },
+    {
+      "name": "  Property",
+      "value": 36
+    },
+    {
+      "name": "  Synthesized",
+      "value": 2
+    },
+    {
+      "name": "Endpoints",
+      "value": 8
+    },
+    {
+      "name": "Packages",
+      "value": 7
+    }
+  ],
+  "projects": [
+    {
+      "id": "project:src/SampleShop.Api/SampleShop.Api.csproj",
+      "name": "SampleShop.Api",
+      "kind": "WebApi",
+      "targetFrameworks": [
+        "net9.0"
+      ],
+      "sourceDocuments": 5,
+      "namespaces": 3,
+      "classes": 6,
+      "interfaces": 0,
+      "methods": 14,
+      "skipped": null
+    },
+    {
+      "id": "project:src/SampleShop.Data/SampleShop.Data.csproj",
+      "name": "SampleShop.Data",
+      "kind": "ClassLibrary",
+      "targetFrameworks": [
+        "net9.0"
+      ],
+      "sourceDocuments": 18,
+      "namespaces": 4,
+      "classes": 13,
+      "interfaces": 4,
+      "methods": 54,
+      "skipped": null
+    },
+    {
+      "id": "project:src/SampleShop.Services/SampleShop.Services.csproj",
+      "name": "SampleShop.Services",
+      "kind": "ClassLibrary",
+      "targetFrameworks": [
+        "net9.0"
+      ],
+      "sourceDocuments": 7,
+      "namespaces": 1,
+      "classes": 5,
+      "interfaces": 3,
+      "methods": 20,
+      "skipped": null
+    },
+    {
+      "id": "project:src/SampleShop.Shared/SampleShop.Shared.csproj",
+      "name": "SampleShop.Shared",
+      "kind": "ClassLibrary",
+      "targetFrameworks": [
+        "net8.0",
+        "net9.0"
+      ],
+      "sourceDocuments": 3,
+      "namespaces": 1,
+      "classes": 3,
+      "interfaces": 0,
+      "methods": 13,
+      "skipped": null
+    },
+    {
+      "id": "project:tests/SampleShop.Tests/SampleShop.Tests.csproj",
+      "name": "SampleShop.Tests",
+      "kind": "Test",
+      "targetFrameworks": [
+        "net9.0"
+      ],
+      "sourceDocuments": 1,
+      "namespaces": 1,
+      "classes": 1,
+      "interfaces": 0,
+      "methods": 3,
+      "skipped": null
+    }
+  ],
+  "classes": [
+    {
+      "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|Program",
+      "name": "Program",
+      "namespace": "",
+      "project": "SampleShop.Api",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Internal",
+      "modifiers": [
+        "implicit"
+      ],
+      "members": 1,
+      "location": "src/SampleShop.Api/Program.cs:1"
+    },
+    {
+      "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.OrdersController",
+      "name": "OrdersController",
+      "namespace": "SampleShop.Api.Controllers",
+      "project": "SampleShop.Api",
+      "kind": "Class",
+      "role": "Controller",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 3,
+      "location": "src/SampleShop.Api/Controllers/OrdersController.cs:7"
+    },
+    {
+      "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.PlaceOrderRequest",
+      "name": "PlaceOrderRequest",
+      "namespace": "SampleShop.Api.Controllers",
+      "project": "SampleShop.Api",
+      "kind": "Record",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 4,
+      "location": "src/SampleShop.Api/Controllers/OrdersController.cs:30"
+    },
+    {
+      "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.ProductsController",
+      "name": "ProductsController",
+      "namespace": "SampleShop.Api.Controllers",
+      "project": "SampleShop.Api",
+      "kind": "Class",
+      "role": "Controller",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 3,
+      "location": "src/SampleShop.Api/Controllers/ProductsController.cs:7"
+    },
+    {
+      "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.StatusController",
+      "name": "StatusController",
+      "namespace": "SampleShop.Api.Controllers",
+      "project": "SampleShop.Api",
+      "kind": "Class",
+      "role": "Controller",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 2,
+      "location": "src/SampleShop.Api/Controllers/StatusController.cs:6"
+    },
+    {
+      "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Endpoints.HealthEndpoints",
+      "name": "HealthEndpoints",
+      "namespace": "SampleShop.Api.Endpoints",
+      "project": "SampleShop.Api",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "static"
+      ],
+      "members": 1,
+      "location": "src/SampleShop.Api/Endpoints/HealthEndpoints.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.OrderRepository",
+      "name": "OrderRepository",
+      "namespace": "SampleShop.Data",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": "Repository",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 3,
+      "location": "src/SampleShop.Data/OrderRepository.cs:7"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.ProductRepository",
+      "name": "ProductRepository",
+      "namespace": "SampleShop.Data",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": "Repository",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 5,
+      "location": "src/SampleShop.Data/ProductRepository.cs:7"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.RepositoryBase",
+      "name": "RepositoryBase",
+      "namespace": "SampleShop.Data",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "members": 2,
+      "location": "src/SampleShop.Data/RepositoryBase.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.SqlConnectionFactory",
+      "name": "SqlConnectionFactory",
+      "namespace": "SampleShop.Data",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": "Service",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 2,
+      "location": "src/SampleShop.Data/SqlConnectionFactory.cs:6"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.Ado.OrderAdminCommands",
+      "name": "OrderAdminCommands",
+      "namespace": "SampleShop.Data.Ado",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": "Repository",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 4,
+      "location": "src/SampleShop.Data/Ado/OrderAdminCommands.cs:6"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.Ef.CatalogRepository",
+      "name": "CatalogRepository",
+      "namespace": "SampleShop.Data.Ef",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": "Repository",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 7,
+      "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:5"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.Ef.Category",
+      "name": "Category",
+      "namespace": "SampleShop.Data.Ef",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 3,
+      "location": "src/SampleShop.Data/Ef/Category.cs:4"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.Ef.Customer",
+      "name": "Customer",
+      "namespace": "SampleShop.Data.Ef",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 5,
+      "location": "src/SampleShop.Data/Ef/Customer.cs:6"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.Ef.OrderAuditEntry",
+      "name": "OrderAuditEntry",
+      "namespace": "SampleShop.Data.Ef",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 4,
+      "location": "src/SampleShop.Data/Ef/OrderAuditEntry.cs:4"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.Ef.SampleShopDbContext",
+      "name": "SampleShopDbContext",
+      "namespace": "SampleShop.Data.Ef",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": "Repository",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 5,
+      "location": "src/SampleShop.Data/Ef/SampleShopDbContext.cs:5"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.Entities.Order",
+      "name": "Order",
+      "namespace": "SampleShop.Data.Entities",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed",
+        "partial"
+      ],
+      "members": 6,
+      "location": "src/SampleShop.Data/Entities/Order.Rules.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.Entities.OrderStatus",
+      "name": "OrderStatus",
+      "namespace": "SampleShop.Data.Entities",
+      "project": "SampleShop.Data",
+      "kind": "Enum",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 0,
+      "location": "src/SampleShop.Data/Entities/OrderStatus.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.Entities.Product",
+      "name": "Product",
+      "namespace": "SampleShop.Data.Entities",
+      "project": "SampleShop.Data",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 4,
+      "location": "src/SampleShop.Data/Entities/Product.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.OrderService",
+      "name": "OrderService",
+      "namespace": "SampleShop.Services",
+      "project": "SampleShop.Services",
+      "kind": "Class",
+      "role": "Service",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 3,
+      "location": "src/SampleShop.Services/OrderService.cs:6"
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.PricingService",
+      "name": "PricingService",
+      "namespace": "SampleShop.Services",
+      "project": "SampleShop.Services",
+      "kind": "Class",
+      "role": "Service",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 3,
+      "location": "src/SampleShop.Services/PricingService.cs:5"
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.PricingService+PriceBreak",
+      "name": "PricingService.PriceBreak",
+      "namespace": "SampleShop.Services",
+      "project": "SampleShop.Services",
+      "kind": "RecordStruct",
+      "role": null,
+      "accessibility": "Private",
+      "modifiers": [],
+      "members": 3,
+      "location": "src/SampleShop.Services/PricingService.cs:26"
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.ProductNotFoundException",
+      "name": "ProductNotFoundException",
+      "namespace": "SampleShop.Services",
+      "project": "SampleShop.Services",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 2,
+      "location": "src/SampleShop.Services/ProductNotFoundException.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.ProductService",
+      "name": "ProductService",
+      "namespace": "SampleShop.Services",
+      "project": "SampleShop.Services",
+      "kind": "Class",
+      "role": "Service",
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 3,
+      "location": "src/SampleShop.Services/ProductService.cs:6"
+    },
+    {
+      "id": "type:src/SampleShop.Shared/SampleShop.Shared.csproj|SampleShop.Shared.Money",
+      "name": "Money",
+      "namespace": "SampleShop.Shared",
+      "project": "SampleShop.Shared",
+      "kind": "RecordStruct",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 6,
+      "location": "src/SampleShop.Shared/Money.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Shared/SampleShop.Shared.csproj|SampleShop.Shared.PagedResult`1",
+      "name": "PagedResult<T>",
+      "namespace": "SampleShop.Shared",
+      "project": "SampleShop.Shared",
+      "kind": "Record",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "sealed"
+      ],
+      "members": 5,
+      "location": "src/SampleShop.Shared/PagedResult.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Shared/SampleShop.Shared.csproj|SampleShop.Shared.TextNormalizer",
+      "name": "TextNormalizer",
+      "namespace": "SampleShop.Shared",
+      "project": "SampleShop.Shared",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [
+        "static"
+      ],
+      "members": 2,
+      "location": "src/SampleShop.Shared/TextNormalizer.cs:4"
+    },
+    {
+      "id": "type:tests/SampleShop.Tests/SampleShop.Tests.csproj|SampleShop.Tests.PricingServiceTests",
+      "name": "PricingServiceTests",
+      "namespace": "SampleShop.Tests",
+      "project": "SampleShop.Tests",
+      "kind": "Class",
+      "role": null,
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 3,
+      "location": "tests/SampleShop.Tests/PricingServiceTests.cs:6"
+    }
+  ],
+  "interfaces": [
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.IDbConnectionFactory",
+      "name": "IDbConnectionFactory",
+      "namespace": "SampleShop.Data",
+      "project": "SampleShop.Data",
+      "kind": "Interface",
+      "role": "Service",
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 1,
+      "location": "src/SampleShop.Data/IDbConnectionFactory.cs:5"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.IOrderRepository",
+      "name": "IOrderRepository",
+      "namespace": "SampleShop.Data",
+      "project": "SampleShop.Data",
+      "kind": "Interface",
+      "role": "Repository",
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 1,
+      "location": "src/SampleShop.Data/IOrderRepository.cs:5"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.IProductRepository",
+      "name": "IProductRepository",
+      "namespace": "SampleShop.Data",
+      "project": "SampleShop.Data",
+      "kind": "Interface",
+      "role": "Repository",
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 1,
+      "location": "src/SampleShop.Data/IProductRepository.cs:5"
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.IRepository`2",
+      "name": "IRepository<TEntity, TKey>",
+      "namespace": "SampleShop.Data",
+      "project": "SampleShop.Data",
+      "kind": "Interface",
+      "role": "Repository",
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 1,
+      "location": "src/SampleShop.Data/IRepository.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.IOrderService",
+      "name": "IOrderService",
+      "namespace": "SampleShop.Services",
+      "project": "SampleShop.Services",
+      "kind": "Interface",
+      "role": "Service",
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 2,
+      "location": "src/SampleShop.Services/IOrderService.cs:5"
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.IPricingService",
+      "name": "IPricingService",
+      "namespace": "SampleShop.Services",
+      "project": "SampleShop.Services",
+      "kind": "Interface",
+      "role": "Service",
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 1,
+      "location": "src/SampleShop.Services/IPricingService.cs:3"
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.IProductService",
+      "name": "IProductService",
+      "namespace": "SampleShop.Services",
+      "project": "SampleShop.Services",
+      "kind": "Interface",
+      "role": "Service",
+      "accessibility": "Public",
+      "modifiers": [],
+      "members": 2,
+      "location": "src/SampleShop.Services/IProductService.cs:5"
+    }
+  ],
+  "methods": [
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.AddCategoryAsync(System.String)",
+      "type": "CatalogRepository",
+      "signature": "AddCategoryAsync(string)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:14"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.#ctor(SampleShop.Data.Ef.SampleShopDbContext)",
+      "type": "CatalogRepository",
+      "signature": "CatalogRepository(SampleShopDbContext)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:9"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.DeleteCustomerAsync(System.Int32)",
+      "type": "CatalogRepository",
+      "signature": "DeleteCustomerAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:30"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.GetAuditTrailAsync(System.Int32)",
+      "type": "CatalogRepository",
+      "signature": "GetAuditTrailAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:25"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.GetCategoriesAsync",
+      "type": "CatalogRepository",
+      "signature": "GetCategoriesAsync()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:11"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.RenameCustomerAsync(System.Int32,System.String)",
+      "type": "CatalogRepository",
+      "signature": "RenameCustomerAsync(int, string)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:20"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.SearchCustomersAsync(System.String)",
+      "type": "CatalogRepository",
+      "signature": "SearchCustomersAsync(string)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:34"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.Category.#ctor",
+      "type": "Category",
+      "signature": "Category() (implicit)",
+      "kind": "Synthesized",
+      "accessibility": null,
+      "modifiers": [],
+      "location": null
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.Category.CategoryId",
+      "type": "Category",
+      "signature": "CategoryId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/Category.cs:6"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.Category.Name",
+      "type": "Category",
+      "signature": "Name",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/Category.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.Customer.CreatedAtUtc",
+      "type": "Customer",
+      "signature": "CreatedAtUtc",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/Customer.cs:13"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.Customer.CustomerId",
+      "type": "Customer",
+      "signature": "CustomerId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/Customer.cs:9"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.Customer.Email",
+      "type": "Customer",
+      "signature": "Email",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/Customer.cs:10"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.Customer.FullName",
+      "type": "Customer",
+      "signature": "FullName",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/Customer.cs:11"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.Customer.Phone",
+      "type": "Customer",
+      "signature": "Phone",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/Customer.cs:12"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Endpoints.HealthEndpoints.GetHealth",
+      "type": "HealthEndpoints",
+      "signature": "GetHealth()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "static"
+      ],
+      "location": "src/SampleShop.Api/Endpoints/HealthEndpoints.cs:5"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IDbConnectionFactory.Create",
+      "type": "IDbConnectionFactory",
+      "signature": "Create()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "location": "src/SampleShop.Data/IDbConnectionFactory.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IOrderRepository.CreateAsync(System.Int32,System.Int32,System.Int32,System.Decimal)",
+      "type": "IOrderRepository",
+      "signature": "CreateAsync(int, int, int, decimal)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "location": "src/SampleShop.Data/IOrderRepository.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IOrderService.GetOrderAsync(System.Int32)",
+      "type": "IOrderService",
+      "signature": "GetOrderAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "location": "src/SampleShop.Services/IOrderService.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IOrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+      "type": "IOrderService",
+      "signature": "PlaceOrderAsync(int, int, int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "location": "src/SampleShop.Services/IOrderService.cs:8"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IPricingService.CalculateTotal(System.Decimal,System.Int32)",
+      "type": "IPricingService",
+      "signature": "CalculateTotal(decimal, int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "location": "src/SampleShop.Services/IPricingService.cs:5"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IProductRepository.GetAllAsync",
+      "type": "IProductRepository",
+      "signature": "GetAllAsync()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "location": "src/SampleShop.Data/IProductRepository.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductAsync(System.Int32)",
+      "type": "IProductService",
+      "signature": "GetProductAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "location": "src/SampleShop.Services/IProductService.cs:8"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.IProductService.GetProductsAsync",
+      "type": "IProductService",
+      "signature": "GetProductsAsync()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "location": "src/SampleShop.Services/IProductService.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.IRepository`2.GetByIdAsync(`1)",
+      "type": "IRepository<TEntity, TKey>",
+      "signature": "GetByIdAsync(TKey)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "abstract"
+      ],
+      "location": "src/SampleShop.Data/IRepository.cs:6"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|M:SampleShop.Shared.Money.Add(SampleShop.Shared.Money)",
+      "type": "Money",
+      "signature": "Add(Money)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Shared/Money.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|P:SampleShop.Shared.Money.Amount",
+      "type": "Money",
+      "signature": "Amount",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Shared/Money.cs:3"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|P:SampleShop.Shared.Money.Currency",
+      "type": "Money",
+      "signature": "Currency",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Shared/Money.cs:3"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|M:SampleShop.Shared.Money.#ctor(System.Decimal,System.String)",
+      "type": "Money",
+      "signature": "Money(decimal, string)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Shared/Money.cs:3"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|M:SampleShop.Shared.Money.ToString",
+      "type": "Money",
+      "signature": "ToString()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "override"
+      ],
+      "location": "src/SampleShop.Shared/Money.cs:14"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|M:SampleShop.Shared.Money.Zero(System.String)",
+      "type": "Money",
+      "signature": "Zero(string)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "static"
+      ],
+      "location": "src/SampleShop.Shared/Money.cs:5"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Entities.Order.CanBeCancelled",
+      "type": "Order",
+      "signature": "CanBeCancelled()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Order.Rules.cs:5"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Entities.Order.CreatedAtUtc",
+      "type": "Order",
+      "signature": "CreatedAtUtc",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Order.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Entities.Order.CustomerId",
+      "type": "Order",
+      "signature": "CustomerId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Order.cs:6"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Entities.Order.OrderId",
+      "type": "Order",
+      "signature": "OrderId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Order.cs:5"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Entities.Order.Status",
+      "type": "Order",
+      "signature": "Status",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Order.cs:9"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Entities.Order.Total",
+      "type": "Order",
+      "signature": "Total",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Order.cs:8"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ado.OrderAdminCommands.CancelAsync(System.Int32)",
+      "type": "OrderAdminCommands",
+      "signature": "CancelAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/Ado/OrderAdminCommands.cs:14"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ado.OrderAdminCommands.CountOrdersAsync(System.Int32)",
+      "type": "OrderAdminCommands",
+      "signature": "CountOrdersAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/Ado/OrderAdminCommands.cs:23"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ado.OrderAdminCommands.#ctor(System.String)",
+      "type": "OrderAdminCommands",
+      "signature": "OrderAdminCommands(string)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ado/OrderAdminCommands.cs:12"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ado.OrderAdminCommands.PurgeAsync(System.String)",
+      "type": "OrderAdminCommands",
+      "signature": "PurgeAsync(string)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/Ado/OrderAdminCommands.cs:34"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.OrderAuditEntry.Action",
+      "type": "OrderAuditEntry",
+      "signature": "Action",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/OrderAuditEntry.cs:8"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.OrderAuditEntry.AuditId",
+      "type": "OrderAuditEntry",
+      "signature": "AuditId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/OrderAuditEntry.cs:6"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.OrderAuditEntry.ChangedAtUtc",
+      "type": "OrderAuditEntry",
+      "signature": "ChangedAtUtc",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/OrderAuditEntry.cs:9"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.OrderAuditEntry.OrderId",
+      "type": "OrderAuditEntry",
+      "signature": "OrderId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/OrderAuditEntry.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.OrderRepository.CreateAsync(System.Int32,System.Int32,System.Int32,System.Decimal)",
+      "type": "OrderRepository",
+      "signature": "CreateAsync(int, int, int, decimal)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/OrderRepository.cs:21"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.OrderRepository.GetByIdAsync(System.Int32)",
+      "type": "OrderRepository",
+      "signature": "GetByIdAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/OrderRepository.cs:13"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.OrderRepository.#ctor(SampleShop.Data.IDbConnectionFactory)",
+      "type": "OrderRepository",
+      "signature": "OrderRepository(IDbConnectionFactory)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/OrderRepository.cs:9"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.GetOrderAsync(System.Int32)",
+      "type": "OrderService",
+      "signature": "GetOrderAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/OrderService.cs:19"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.#ctor(SampleShop.Data.IOrderRepository,SampleShop.Data.IProductRepository,SampleShop.Services.IPricingService)",
+      "type": "OrderService",
+      "signature": "OrderService(IOrderRepository, IProductRepository, IPricingService)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/OrderService.cs:12"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.OrderService.PlaceOrderAsync(System.Int32,System.Int32,System.Int32)",
+      "type": "OrderService",
+      "signature": "PlaceOrderAsync(int, int, int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Services/OrderService.cs:21"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.OrdersController.GetById(System.Int32)",
+      "type": "OrdersController",
+      "signature": "GetById(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Api/Controllers/OrdersController.cs:15"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.OrdersController.#ctor(SampleShop.Services.IOrderService)",
+      "type": "OrdersController",
+      "signature": "OrdersController(IOrderService)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Api/Controllers/OrdersController.cs:13"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.OrdersController.Place(SampleShop.Api.Controllers.PlaceOrderRequest)",
+      "type": "OrdersController",
+      "signature": "Place(PlaceOrderRequest)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Api/Controllers/OrdersController.cs:22"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|P:SampleShop.Shared.PagedResult`1.Items",
+      "type": "PagedResult<T>",
+      "signature": "Items",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Shared/PagedResult.cs:3"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|P:SampleShop.Shared.PagedResult`1.Page",
+      "type": "PagedResult<T>",
+      "signature": "Page",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Shared/PagedResult.cs:3"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|P:SampleShop.Shared.PagedResult`1.PageSize",
+      "type": "PagedResult<T>",
+      "signature": "PageSize",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Shared/PagedResult.cs:3"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|M:SampleShop.Shared.PagedResult`1.#ctor(System.Collections.Generic.IReadOnlyList{`0},System.Int32,System.Int32,System.Int32)",
+      "type": "PagedResult<T>",
+      "signature": "PagedResult(IReadOnlyList<T>, int, int, int)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Shared/PagedResult.cs:3"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|P:SampleShop.Shared.PagedResult`1.TotalCount",
+      "type": "PagedResult<T>",
+      "signature": "TotalCount",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Shared/PagedResult.cs:3"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|P:SampleShop.Api.Controllers.PlaceOrderRequest.CustomerId",
+      "type": "PlaceOrderRequest",
+      "signature": "CustomerId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Api/Controllers/OrdersController.cs:30"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.PlaceOrderRequest.#ctor(System.Int32,System.Int32,System.Int32)",
+      "type": "PlaceOrderRequest",
+      "signature": "PlaceOrderRequest(int, int, int)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Api/Controllers/OrdersController.cs:30"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|P:SampleShop.Api.Controllers.PlaceOrderRequest.ProductId",
+      "type": "PlaceOrderRequest",
+      "signature": "ProductId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Api/Controllers/OrdersController.cs:30"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|P:SampleShop.Api.Controllers.PlaceOrderRequest.Quantity",
+      "type": "PlaceOrderRequest",
+      "signature": "Quantity",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Api/Controllers/OrdersController.cs:30"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.PricingService.CalculateTotal(System.Decimal,System.Int32)::ApplyDiscount(decimal,decimal)",
+      "type": "PricingService",
+      "signature": "ApplyDiscount(decimal, decimal)",
+      "kind": "LocalFunction",
+      "accessibility": "NotApplicable",
+      "modifiers": [
+        "static"
+      ],
+      "location": "src/SampleShop.Services/PricingService.cs:21"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.PricingService.CalculateTotal(SampleShop.Data.Entities.Product,System.Int32)",
+      "type": "PricingService",
+      "signature": "CalculateTotal(Product, int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/PricingService.cs:24"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.PricingService.CalculateTotal(System.Decimal,System.Int32)",
+      "type": "PricingService",
+      "signature": "CalculateTotal(decimal, int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/PricingService.cs:12"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.PricingService.#ctor",
+      "type": "PricingService",
+      "signature": "PricingService() (implicit)",
+      "kind": "Synthesized",
+      "accessibility": null,
+      "modifiers": [],
+      "location": null
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|P:SampleShop.Services.PricingService.PriceBreak.Discount",
+      "type": "PricingService.PriceBreak",
+      "signature": "Discount",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/PricingService.cs:26"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|P:SampleShop.Services.PricingService.PriceBreak.MinQuantity",
+      "type": "PricingService.PriceBreak",
+      "signature": "MinQuantity",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/PricingService.cs:26"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.PricingService.PriceBreak.#ctor(System.Int32,System.Decimal)",
+      "type": "PricingService.PriceBreak",
+      "signature": "PriceBreak(int, decimal)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/PricingService.cs:26"
+    },
+    {
+      "id": "member:tests/SampleShop.Tests/SampleShop.Tests.csproj|M:SampleShop.Tests.PricingServiceTests.At_bulk_threshold_applies_discount",
+      "type": "PricingServiceTests",
+      "signature": "At_bulk_threshold_applies_discount()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "tests/SampleShop.Tests/PricingServiceTests.cs:14"
+    },
+    {
+      "id": "member:tests/SampleShop.Tests/SampleShop.Tests.csproj|M:SampleShop.Tests.PricingServiceTests.Below_bulk_threshold_charges_full_price",
+      "type": "PricingServiceTests",
+      "signature": "Below_bulk_threshold_charges_full_price()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "tests/SampleShop.Tests/PricingServiceTests.cs:10"
+    },
+    {
+      "id": "member:tests/SampleShop.Tests/SampleShop.Tests.csproj|M:SampleShop.Tests.PricingServiceTests.Non_positive_quantity_throws",
+      "type": "PricingServiceTests",
+      "signature": "Non_positive_quantity_throws()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "tests/SampleShop.Tests/PricingServiceTests.cs:18"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Entities.Product.Name",
+      "type": "Product",
+      "signature": "Name",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Product.cs:6"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Entities.Product.ProductId",
+      "type": "Product",
+      "signature": "ProductId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Product.cs:5"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Entities.Product.StockQuantity",
+      "type": "Product",
+      "signature": "StockQuantity",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Product.cs:8"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Entities.Product.UnitPrice",
+      "type": "Product",
+      "signature": "UnitPrice",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Entities/Product.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|P:SampleShop.Services.ProductNotFoundException.ProductId",
+      "type": "ProductNotFoundException",
+      "signature": "ProductId",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/ProductNotFoundException.cs:9"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductNotFoundException.#ctor(System.Int32)",
+      "type": "ProductNotFoundException",
+      "signature": "ProductNotFoundException(int)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/ProductNotFoundException.cs:5"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.AdjustStockAsync(System.Int32,System.Int32)",
+      "type": "ProductRepository",
+      "signature": "AdjustStockAsync(int, int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/ProductRepository.cs:33"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetAllAsync",
+      "type": "ProductRepository",
+      "signature": "GetAllAsync()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/ProductRepository.cs:17"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.GetByIdAsync(System.Int32)",
+      "type": "ProductRepository",
+      "signature": "GetByIdAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/ProductRepository.cs:25"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.#ctor(SampleShop.Data.IDbConnectionFactory)",
+      "type": "ProductRepository",
+      "signature": "ProductRepository(IDbConnectionFactory)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/ProductRepository.cs:13"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.ProductRepository.SearchAsync(System.String,System.Boolean)",
+      "type": "ProductRepository",
+      "signature": "SearchAsync(string, bool)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Data/ProductRepository.cs:39"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductAsync(System.Int32)",
+      "type": "ProductService",
+      "signature": "GetProductAsync(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/ProductService.cs:14"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.GetProductsAsync",
+      "type": "ProductService",
+      "signature": "GetProductsAsync()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/ProductService.cs:12"
+    },
+    {
+      "id": "member:src/SampleShop.Services/SampleShop.Services.csproj|M:SampleShop.Services.ProductService.#ctor(SampleShop.Data.IProductRepository)",
+      "type": "ProductService",
+      "signature": "ProductService(IProductRepository)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Services/ProductService.cs:10"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetAll",
+      "type": "ProductsController",
+      "signature": "GetAll()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Api/Controllers/ProductsController.cs:15"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.GetById(System.Int32)",
+      "type": "ProductsController",
+      "signature": "GetById(int)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "async"
+      ],
+      "location": "src/SampleShop.Api/Controllers/ProductsController.cs:19"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.ProductsController.#ctor(SampleShop.Services.IProductService)",
+      "type": "ProductsController",
+      "signature": "ProductsController(IProductService)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Api/Controllers/ProductsController.cs:13"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:Program.{Main}$(System.String[])",
+      "type": "Program",
+      "signature": "<Main>$(string[])",
+      "kind": "Method",
+      "accessibility": "Private",
+      "modifiers": [
+        "static",
+        "implicit"
+      ],
+      "location": "src/SampleShop.Api/Program.cs:1"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.RepositoryBase.Connections",
+      "type": "RepositoryBase",
+      "signature": "Connections",
+      "kind": "Property",
+      "accessibility": "Protected",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/RepositoryBase.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.RepositoryBase.#ctor(SampleShop.Data.IDbConnectionFactory)",
+      "type": "RepositoryBase",
+      "signature": "RepositoryBase(IDbConnectionFactory)",
+      "kind": "Constructor",
+      "accessibility": "Protected",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/RepositoryBase.cs:5"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.SampleShopDbContext.AuditEntries",
+      "type": "SampleShopDbContext",
+      "signature": "AuditEntries",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/SampleShopDbContext.cs:15"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.SampleShopDbContext.Categories",
+      "type": "SampleShopDbContext",
+      "signature": "Categories",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/SampleShopDbContext.cs:11"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.SampleShopDbContext.OnModelCreating(Microsoft.EntityFrameworkCore.ModelBuilder)",
+      "type": "SampleShopDbContext",
+      "signature": "OnModelCreating(ModelBuilder)",
+      "kind": "Method",
+      "accessibility": "Protected",
+      "modifiers": [
+        "override"
+      ],
+      "location": "src/SampleShop.Data/Ef/SampleShopDbContext.cs:17"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|P:SampleShop.Data.Ef.SampleShopDbContext.People",
+      "type": "SampleShopDbContext",
+      "signature": "People",
+      "kind": "Property",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/SampleShopDbContext.cs:13"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.SampleShopDbContext.#ctor(Microsoft.EntityFrameworkCore.DbContextOptions{SampleShop.Data.Ef.SampleShopDbContext})",
+      "type": "SampleShopDbContext",
+      "signature": "SampleShopDbContext(DbContextOptions<SampleShopDbContext>)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/Ef/SampleShopDbContext.cs:7"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.SqlConnectionFactory.Create",
+      "type": "SqlConnectionFactory",
+      "signature": "Create()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/SqlConnectionFactory.cs:12"
+    },
+    {
+      "id": "member:src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.SqlConnectionFactory.#ctor(System.String)",
+      "type": "SqlConnectionFactory",
+      "signature": "SqlConnectionFactory(string)",
+      "kind": "Constructor",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Data/SqlConnectionFactory.cs:10"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.StatusController.Index",
+      "type": "StatusController",
+      "signature": "Index()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Api/Controllers/StatusController.cs:8"
+    },
+    {
+      "id": "member:src/SampleShop.Api/SampleShop.Api.csproj|M:SampleShop.Api.Controllers.StatusController.Version",
+      "type": "StatusController",
+      "signature": "Version()",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [],
+      "location": "src/SampleShop.Api/Controllers/StatusController.cs:10"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|M:SampleShop.Shared.TextNormalizer.Collapse(System.String)",
+      "type": "TextNormalizer",
+      "signature": "Collapse(string)",
+      "kind": "Method",
+      "accessibility": "Private",
+      "modifiers": [
+        "static"
+      ],
+      "location": "src/SampleShop.Shared/TextNormalizer.cs:9"
+    },
+    {
+      "id": "member:src/SampleShop.Shared/SampleShop.Shared.csproj|M:SampleShop.Shared.TextNormalizer.Normalize(System.String)",
+      "type": "TextNormalizer",
+      "signature": "Normalize(string)",
+      "kind": "Method",
+      "accessibility": "Public",
+      "modifiers": [
+        "static"
+      ],
+      "location": "src/SampleShop.Shared/TextNormalizer.cs:6"
+    }
+  ],
+  "coverage": {
+    "layers": [
+      "Discovery",
+      "CodeAnalysis",
+      "Relationships",
+      "ApiSurface",
+      "Database",
+      "SqlModules",
+      "Links"
+    ],
+    "gaps": [
+      {
+        "area": "Generated code",
+        "subject": "SampleShop.Tests",
+        "reason": "Generated type 'tests/SampleShop.Tests/SampleShop.Tests.csproj|AutoGeneratedProgram' excluded (NonSourceRoot: Microsoft.NET.Test.Sdk.Program.cs (outside the solution directory))."
+      },
+      {
+        "area": "Compiler-synthesized member",
+        "subject": "Category.Category() (implicit)",
+        "reason": "no source: it is a call target only and its body is not analyzed"
+      },
+      {
+        "area": "Compiler-synthesized member",
+        "subject": "PricingService.PricingService() (implicit)",
+        "reason": "no source: it is a call target only and its body is not analyzed"
+      },
+      {
+        "area": "External calls",
+        "subject": "103 call sites to 68 external members",
+        "reason": "calls into framework and package assemblies are recorded on the calling member but are not followed (external code is not analyzed)"
+      }
+    ],
+    "diagnostics": [
+      {
+        "layer": "CodeAnalysis",
+        "severity": "Info",
+        "code": "CODE010",
+        "message": "Generated type 'tests/SampleShop.Tests/SampleShop.Tests.csproj|AutoGeneratedProgram' excluded (NonSourceRoot: Microsoft.NET.Test.Sdk.Program.cs (outside the solution directory)).",
+        "location": null
+      }
+    ]
+  }
+}

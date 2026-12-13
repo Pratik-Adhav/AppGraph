@@ -1,0 +1,45 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "AppGraph: scan",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/AppGraph.Console/bin/Debug/net10.0/appgraph.dll",
+      "args": ["scan"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "AppGraph: report",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/AppGraph.Console/bin/Debug/net10.0/appgraph.dll",
+      "args": ["report"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    },
+    {
+      "name": "AppGraph: query (prompt)",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "build",
+      "program": "${workspaceFolder}/src/AppGraph.Console/bin/Debug/net10.0/appgraph.dll",
+      "args": "query ${input:queryArgs}",
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "stopAtEntry": false
+    }
+  ],
+  "inputs": [
+    {
+      "id": "queryArgs",
+      "type": "promptString",
+      "description": "query arguments, e.g. <command> <name or ID> [--run <folder>]"
+    }
+  ]
+}

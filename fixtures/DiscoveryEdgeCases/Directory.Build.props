@@ -1,0 +1,2 @@
+<!-- Intentionally empty: isolates this fixture from AppGraph's root Directory.Build.props. -->
+<Project />

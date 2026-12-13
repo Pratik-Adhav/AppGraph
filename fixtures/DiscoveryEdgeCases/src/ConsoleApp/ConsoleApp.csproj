@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- in solution -->
+    <ProjectReference Include="..\Lib\Lib.csproj" />
+    <!-- in solution, but skipped (legacy): must not warn -->
+    <ProjectReference Include="..\..\legacy\LegacyLib\LegacyLib.csproj" />
+    <!-- exists on disk, not in solution: DISC024 -->
+    <ProjectReference Include="..\NotInSolution\NotInSolution.csproj" />
+    <!-- does not exist: DISC023 -->
+    <ProjectReference Include="..\Missing\Missing.csproj" />
+  </ItemGroup>
+
+</Project>

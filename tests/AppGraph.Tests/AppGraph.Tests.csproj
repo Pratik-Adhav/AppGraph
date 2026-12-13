@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="3.1.4" />
+    <!-- Database tests are skipped (visibly) when no database is configured. -->
+    <PackageReference Include="Xunit.SkippableFact" Version="1.5.23" />
+    <!-- Splits the fixture's create script into batches to compare module definitions exactly. -->
+    <PackageReference Include="Microsoft.SqlServer.TransactSql.ScriptDom" Version="170.191.0" />
+    <!-- Real data-access assemblies, referenced by location from in-memory (AdhocWorkspace) link tests. -->
+    <PackageReference Include="Dapper" Version="2.1.66" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="9.0.22" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Real ASP.NET Core / DI assemblies, referenced by location from in-memory (AdhocWorkspace) test compilations. -->
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Using Include="Xunit" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\AppGraph.Core\AppGraph.Core.csproj" />
+    <ProjectReference Include="..\..\src\AppGraph.Discovery\AppGraph.Discovery.csproj" />
+    <ProjectReference Include="..\..\src\AppGraph.CodeAnalysis\AppGraph.CodeAnalysis.csproj" />
+    <ProjectReference Include="..\..\src\AppGraph.DbAnalysis\AppGraph.DbAnalysis.csproj" />
+    <ProjectReference Include="..\..\src\AppGraph.FrontendAnalysis\AppGraph.FrontendAnalysis.csproj" />
+    <ProjectReference Include="..\..\src\AppGraph.Graph\AppGraph.Graph.csproj" />
+    <ProjectReference Include="..\..\src\AppGraph.Query\AppGraph.Query.csproj" />
+    <ProjectReference Include="..\..\src\AppGraph.Reports\AppGraph.Reports.csproj" />
+    <ProjectReference Include="..\..\src\AppGraph.Console\AppGraph.Console.csproj" />
+  </ItemGroup>
+
+</Project>

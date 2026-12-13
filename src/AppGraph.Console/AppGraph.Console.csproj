@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>appgraph</AssemblyName>
+    <RootNamespace>AppGraph.ConsoleHost</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AppGraph.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\AppGraph.Core\AppGraph.Core.csproj" />
+    <ProjectReference Include="..\AppGraph.Discovery\AppGraph.Discovery.csproj" />
+    <ProjectReference Include="..\AppGraph.CodeAnalysis\AppGraph.CodeAnalysis.csproj" />
+    <ProjectReference Include="..\AppGraph.DbAnalysis\AppGraph.DbAnalysis.csproj" />
+    <ProjectReference Include="..\AppGraph.FrontendAnalysis\AppGraph.FrontendAnalysis.csproj" />
+    <ProjectReference Include="..\AppGraph.Graph\AppGraph.Graph.csproj" />
+    <ProjectReference Include="..\AppGraph.Query\AppGraph.Query.csproj" />
+    <ProjectReference Include="..\AppGraph.Reports\AppGraph.Reports.csproj" />
+  </ItemGroup>
+
+</Project>

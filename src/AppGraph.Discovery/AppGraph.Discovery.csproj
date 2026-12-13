@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\AppGraph.Core\AppGraph.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Build.Locator" Version="1.11.2" />
+    <!--
+      Compile against MSBuild, but never ship it: at runtime MSBuildLocator points the process at the
+      MSBuild that belongs to the installed .NET SDK. If Microsoft.Build.dll were copied to bin/, it would be
+      loaded instead and evaluation would run against the wrong SDK/toolset.
+      PrivateAssets=all stops the package flowing transitively into Console/Tests, where the same rule applies.
+      Version must be <= the SDK's MSBuild (SDK 10.0.100 ships MSBuild 18.0.2).
+    -->
+    <PackageReference Include="Microsoft.Build" Version="18.0.2" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.Build.Framework" Version="18.0.2" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Workspaces.MSBuild" Version="5.0.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="5.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AppGraph.Tests" />
+  </ItemGroup>
+
+</Project>

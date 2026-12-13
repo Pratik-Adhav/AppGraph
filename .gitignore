@@ -1,0 +1,14 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+TestResults/
+out/
+node_modules/
+.angular/
+dist/
+.DS_Store
+*.received.*
+# Personal settings (local paths); see appgraph.example.json
+/appgraph.json

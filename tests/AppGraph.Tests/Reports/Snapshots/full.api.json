@@ -1,0 +1,342 @@
+{
+  "header": {
+    "scanId": 1,
+    "startedAt": "2026-11-09T10:00:00.0000000Z",
+    "completedAt": "2026-11-09T10:00:05.0000000Z",
+    "solutionPath": "fixtures/SampleShop/SampleShop.sln",
+    "databaseName": "SampleShopDb",
+    "schemaVersion": 2,
+    "nodeCount": 231,
+    "edgeCount": 481
+  },
+  "controllers": [
+    {
+      "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.OrdersController",
+      "name": "OrdersController",
+      "project": "SampleShop.Api",
+      "isApiController": true,
+      "routeTemplates": [
+        "api/orders"
+      ],
+      "roleEvidence": "ControllerBaseType (High): derives from Microsoft.AspNetCore.Mvc.ControllerBase",
+      "endpoints": [
+        "GET /api/orders/{id:int}",
+        "POST /api/orders"
+      ],
+      "servicesUsed": [
+        "IOrderService",
+        "OrderService (DI binding)"
+      ]
+    },
+    {
+      "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.ProductsController",
+      "name": "ProductsController",
+      "project": "SampleShop.Api",
+      "isApiController": true,
+      "routeTemplates": [
+        "api/[controller]"
+      ],
+      "roleEvidence": "ControllerBaseType (High): derives from Microsoft.AspNetCore.Mvc.ControllerBase",
+      "endpoints": [
+        "GET /api/Products",
+        "GET /api/Products/{id:int}"
+      ],
+      "servicesUsed": [
+        "IProductService",
+        "ProductService (DI binding)"
+      ]
+    },
+    {
+      "id": "type:src/SampleShop.Api/SampleShop.Api.csproj|SampleShop.Api.Controllers.StatusController",
+      "name": "StatusController",
+      "project": "SampleShop.Api",
+      "isApiController": false,
+      "routeTemplates": [],
+      "roleEvidence": "ControllerBaseType (High): derives from Microsoft.AspNetCore.Mvc.ControllerBase",
+      "endpoints": [
+        "ANY /Status/Index/{id?}",
+        "GET /Status/Version/{id?}"
+      ],
+      "servicesUsed": []
+    }
+  ],
+  "endpoints": [
+    {
+      "id": "endpoint:ANY /Status/Index/{id?}",
+      "httpMethod": "ANY",
+      "route": "/Status/Index/{id?}",
+      "source": "ConventionalRoute",
+      "handler": "StatusController.Index()",
+      "handlerKind": "Method",
+      "owner": "StatusController",
+      "traced": true,
+      "services": [],
+      "repositories": [],
+      "tables": []
+    },
+    {
+      "id": "endpoint:GET /Status/Version/{id?}",
+      "httpMethod": "GET",
+      "route": "/Status/Version/{id?}",
+      "source": "ConventionalRoute",
+      "handler": "StatusController.Version()",
+      "handlerKind": "Method",
+      "owner": "StatusController",
+      "traced": true,
+      "services": [],
+      "repositories": [],
+      "tables": []
+    },
+    {
+      "id": "endpoint:GET /api/Products",
+      "httpMethod": "GET",
+      "route": "/api/Products",
+      "source": "AttributeRoute",
+      "handler": "ProductsController.GetAll()",
+      "handlerKind": "Method",
+      "owner": "ProductsController",
+      "traced": true,
+      "services": [
+        "ProductService",
+        "SqlConnectionFactory"
+      ],
+      "repositories": [
+        "ProductRepository"
+      ],
+      "tables": [
+        "dbo.Products (READS)"
+      ]
+    },
+    {
+      "id": "endpoint:GET /api/Products/{id:int}",
+      "httpMethod": "GET",
+      "route": "/api/Products/{id:int}",
+      "source": "AttributeRoute",
+      "handler": "ProductsController.GetById(int)",
+      "handlerKind": "Method",
+      "owner": "ProductsController",
+      "traced": true,
+      "services": [
+        "ProductService",
+        "SqlConnectionFactory"
+      ],
+      "repositories": [
+        "ProductRepository"
+      ],
+      "tables": [
+        "dbo.Products (READS)"
+      ]
+    },
+    {
+      "id": "endpoint:GET /api/health",
+      "httpMethod": "GET",
+      "route": "/api/health",
+      "source": "MinimalApi",
+      "handler": "HealthEndpoints.GetHealth()",
+      "handlerKind": "Method",
+      "owner": "HealthEndpoints",
+      "traced": true,
+      "services": [],
+      "repositories": [],
+      "tables": []
+    },
+    {
+      "id": "endpoint:POST /api/orders",
+      "httpMethod": "POST",
+      "route": "/api/orders",
+      "source": "AttributeRoute",
+      "handler": "OrdersController.Place(PlaceOrderRequest)",
+      "handlerKind": "Method",
+      "owner": "OrdersController",
+      "traced": true,
+      "services": [
+        "OrderService",
+        "PricingService",
+        "SqlConnectionFactory"
+      ],
+      "repositories": [
+        "OrderRepository",
+        "ProductRepository"
+      ],
+      "tables": [
+        "audit.OrderAudit (WRITES Insert)",
+        "dbo.OrderLines (WRITES Insert)",
+        "dbo.Orders (WRITES Insert)",
+        "dbo.Products (READS, WRITES Update)"
+      ]
+    },
+    {
+      "id": "endpoint:GET /api/orders/{id:int}",
+      "httpMethod": "GET",
+      "route": "/api/orders/{id:int}",
+      "source": "AttributeRoute",
+      "handler": "OrdersController.GetById(int)",
+      "handlerKind": "Method",
+      "owner": "OrdersController",
+      "traced": true,
+      "services": [
+        "OrderService",
+        "SqlConnectionFactory"
+      ],
+      "repositories": [
+        "OrderRepository"
+      ],
+      "tables": [
+        "dbo.Orders (READS)"
+      ]
+    },
+    {
+      "id": "endpoint:GET /api/pricing/quote",
+      "httpMethod": "GET",
+      "route": "/api/pricing/quote",
+      "source": "MinimalApi",
+      "handler": "lambda in Program.<Main>$(string[])",
+      "handlerKind": "Lambda",
+      "owner": "Program",
+      "traced": false,
+      "services": [],
+      "repositories": [],
+      "tables": []
+    }
+  ],
+  "services": [
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.IDbConnectionFactory",
+      "name": "IDbConnectionFactory",
+      "kind": "Interface",
+      "roleEvidence": "DiServiceInterface (High): DI service type bound to SampleShop.Data.SqlConnectionFactory",
+      "boundTo": [
+        "SqlConnectionFactory (Singleton)"
+      ],
+      "usedBy": [
+        "OrderRepository",
+        "ProductRepository",
+        "Program",
+        "RepositoryBase"
+      ]
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.IOrderService",
+      "name": "IOrderService",
+      "kind": "Interface",
+      "roleEvidence": "DiServiceInterface (High): DI service type bound to SampleShop.Services.OrderService",
+      "boundTo": [
+        "OrderService (Scoped)"
+      ],
+      "usedBy": [
+        "OrdersController",
+        "Program"
+      ]
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.IPricingService",
+      "name": "IPricingService",
+      "kind": "Interface",
+      "roleEvidence": "DiServiceInterface (High): DI service type bound to SampleShop.Services.PricingService",
+      "boundTo": [
+        "PricingService (Singleton)"
+      ],
+      "usedBy": [
+        "OrderService",
+        "Program"
+      ]
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.IProductService",
+      "name": "IProductService",
+      "kind": "Interface",
+      "roleEvidence": "DiServiceInterface (High): DI service type bound to SampleShop.Services.ProductService",
+      "boundTo": [
+        "ProductService (Scoped)"
+      ],
+      "usedBy": [
+        "ProductsController",
+        "Program"
+      ]
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.OrderService",
+      "name": "OrderService",
+      "kind": "Class",
+      "roleEvidence": "DiImplementation (High): registered in DI as Scoped implementation of SampleShop.Services.IOrderService (src/SampleShop.Api/Program.cs:15)",
+      "boundTo": [
+        "IOrderService (Scoped)"
+      ],
+      "usedBy": [
+        "Program"
+      ]
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.PricingService",
+      "name": "PricingService",
+      "kind": "Class",
+      "roleEvidence": "DiImplementation (High): registered in DI as Singleton implementation of SampleShop.Services.IPricingService (src/SampleShop.Api/Program.cs:13)",
+      "boundTo": [
+        "IPricingService (Singleton)"
+      ],
+      "usedBy": [
+        "PricingServiceTests",
+        "Program"
+      ]
+    },
+    {
+      "id": "type:src/SampleShop.Services/SampleShop.Services.csproj|SampleShop.Services.ProductService",
+      "name": "ProductService",
+      "kind": "Class",
+      "roleEvidence": "DiImplementation (High): registered in DI as Scoped implementation of SampleShop.Services.IProductService (src/SampleShop.Api/Program.cs:14)",
+      "boundTo": [
+        "IProductService (Scoped)"
+      ],
+      "usedBy": [
+        "Program"
+      ]
+    },
+    {
+      "id": "type:src/SampleShop.Data/SampleShop.Data.csproj|SampleShop.Data.SqlConnectionFactory",
+      "name": "SqlConnectionFactory",
+      "kind": "Class",
+      "roleEvidence": "DiImplementation (High): registered in DI as Singleton implementation of SampleShop.Data.IDbConnectionFactory (src/SampleShop.Api/Program.cs:10)",
+      "boundTo": [
+        "IDbConnectionFactory (Singleton)"
+      ],
+      "usedBy": [
+        "Program"
+      ]
+    }
+  ],
+  "coverage": {
+    "layers": [
+      "Relationships",
+      "ApiSurface",
+      "Links"
+    ],
+    "gaps": [
+      {
+        "area": "Lambda handler",
+        "subject": "GET /api/pricing/quote",
+        "reason": "the handler is a lambda in Program.<Main>$(string[]); its calls are not separated from the enclosing method, so services and tables are not traced"
+      },
+      {
+        "area": "Interface dispatch",
+        "subject": "services, repositories and tables reached",
+        "reason": "calls through interfaces are followed to the in-solution implementations of the receiver type (DI binding is not required); other run-time implementations (mocks, decorators, reflection) are not known"
+      }
+    ],
+    "diagnostics": [
+      {
+        "layer": "Links",
+        "severity": "Warning",
+        "code": "LINK001",
+        "message": "CommandText of 'command' is built at run time ('\"DELETE FROM dbo.Orders_\" + tableSuffix + \" WHERE Status = 3\"'); no link recorded. (in 'src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ado.OrderAdminCommands.PurgeAsync(System.String)')",
+        "location": "src/SampleShop.Data/Ado/OrderAdminCommands.cs:39"
+      },
+      {
+        "layer": "Links",
+        "severity": "Warning",
+        "code": "LINK001",
+        "message": "EF Core FromSqlRaw SQL is built at run time ('\"SELECT * FROM dbo.Customers ORDER BY \" + orderBy'); no link recorded. (in 'src/SampleShop.Data/SampleShop.Data.csproj|M:SampleShop.Data.Ef.CatalogRepository.SearchCustomersAsync(System.String)')",
+        "location": "src/SampleShop.Data/Ef/CatalogRepository.cs:35"
+      }
+    ]
+  }
+}

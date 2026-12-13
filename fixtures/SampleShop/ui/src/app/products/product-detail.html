@@ -1,0 +1,7 @@
+@if (product) {
+  <h2>{{ product.name }}</h2>
+  <p>{{ product.unitPrice | currency }}</p>
+  <a [routerLink]="['/orders/new', product.productId]">Order</a>
+} @else {
+  <p>Loading…</p>
+}

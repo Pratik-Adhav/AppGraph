@@ -1,0 +1,10 @@
+{
+  // Copy to appgraph.json (or run ./appgraph init) and fill in your paths. The password is never stored here:
+  // it is read from the environment variable named by "passwordVariable".
+  "solution": "/path/to/MyApp.sln",
+  "frontend": "/path/to/my-angular-app",
+  "frontendConfiguration": "development",
+  "database": "Server=localhost,1433;Database=MyDb;User Id=sa;TrustServerCertificate=True",
+  "passwordVariable": "APPGRAPH_SQL_PASSWORD",
+  "output": "out"
+}

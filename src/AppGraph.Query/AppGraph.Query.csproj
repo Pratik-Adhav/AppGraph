@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\AppGraph.Core\AppGraph.Core.csproj" />
+    <ProjectReference Include="..\AppGraph.Graph\AppGraph.Graph.csproj" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,25 @@
+#!/bin/sh
+# AppGraph launcher: builds AppGraph when its sources changed (and installs the frontend analyzer once), then runs it.
+# Usage: ./appgraph help
+ROOT="$(cd "$(dirname "$0")" && pwd)"
+DLL="$ROOT/src/AppGraph.Console/bin/Release/net10.0/appgraph.dll"
+
+if [ ! -f "$DLL" ] || [ -n "$(find "$ROOT/src" "$ROOT/Directory.Build.props" -newer "$DLL" \( -name '*.cs' -o -name '*.csproj' -o -name '*.props' \) -print 2>/dev/null | head -n 1)" ]; then
+  echo "Building AppGraph (first run or sources changed)..." >&2
+  LOG="$(mktemp)"
+  if dotnet build "$ROOT/src/AppGraph.Console" -c Release -nologo -v q > "$LOG" 2>&1; then
+    touch "$DLL"   # an incremental build may leave the file untouched; mark it current
+    rm -f "$LOG"
+  else
+    cat "$LOG" >&2; rm -f "$LOG"
+    echo "✗ Build failed (see above)." >&2; exit 1
+  fi
+fi
+
+TOOL="$ROOT/tools/appgraph-ts"
+if [ ! -d "$TOOL/node_modules" ] && command -v npm >/dev/null 2>&1; then
+  echo "Installing the frontend analyzer (tools/appgraph-ts, once)..." >&2
+  npm ci --prefix "$TOOL" --no-audit --no-fund --loglevel=error >&2 || echo "! Could not install tools/appgraph-ts; the frontend will not be analyzed (./appgraph doctor explains)." >&2
+fi
+
+exec dotnet "$DLL" "$@"

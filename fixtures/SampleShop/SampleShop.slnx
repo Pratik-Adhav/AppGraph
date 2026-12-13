@@ -1,0 +1,16 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/src/">
+    <Project Path="src/SampleShop.Api/SampleShop.Api.csproj" />
+    <Project Path="src/SampleShop.Data/SampleShop.Data.csproj" />
+    <Project Path="src/SampleShop.Services/SampleShop.Services.csproj" />
+    <Project Path="src/SampleShop.Shared/SampleShop.Shared.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/SampleShop.Tests/SampleShop.Tests.csproj" />
+  </Folder>
+</Solution>

@@ -1,0 +1,3 @@
+<!-- Intentionally empty: stops MSBuild from importing AppGraph's root Directory.Build.props.
+     This fixture must build exactly as its own project files describe. -->
+<Project />
